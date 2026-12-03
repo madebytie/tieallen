@@ -40,12 +40,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/work/scope-atlas`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+    // Scope Atlas case study hidden for now (Tie, Dec 3 2026).
+    // {
+    //   url: `${baseUrl}/work/scope-atlas`,
+    //   lastModified: new Date(),
+    //   changeFrequency: 'monthly',
+    //   priority: 0.7,
+    // },
     {
       url: `${baseUrl}/about`,
       lastModified: new Date(),

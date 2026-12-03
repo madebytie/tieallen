@@ -15,7 +15,8 @@ const VENTURES = [
     image: "/projects/scope-atlas/marketing-hero.webp",
     body: "Scope Atlas turns an idea or a GitHub repo into a plan of modules, tasks, and acceptance criteria. Coding agents read and update that plan over MCP, and cloud runs build tasks in a sandbox and open a pull request.",
     primaryCTA: { label: "Visit Scope Atlas", href: "https://scopeatlas.app", external: true },
-    secondaryCTA: { label: "View Build Story", href: "/work/scope-atlas" },
+    // Case study hidden for now; the primary CTA goes to scopeatlas.app.
+    // secondaryCTA: { label: "View Build Story", href: "/work/scope-atlas" },
     info: [
       { label: "Status", value: "Live" },
       { label: "Platform", value: "Developer Tools / AI Agents" },

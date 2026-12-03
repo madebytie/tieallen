@@ -25,15 +25,16 @@ const featuredProjects: Project[] = [
     image: "/projects/subtle-energy/quiz.webp",
     href: "/work/subtle-energy",
   },
-  {
-    title: "Scope Atlas - Mission Control for AI Coding Agents",
-    client: "Scope Atlas · founder product",
-    year: "2026",
-    tags: ["Product Design", "Full-Stack Development", "Cloud + AI Infrastructure"],
-    image: "/projects/scope-atlas/marketing-hero.webp",
-    imagePosition: "top left",
-    href: "/work/scope-atlas",
-  },
+  // Scope Atlas card hidden for now; link people to scopeatlas.app directly (Tie, Dec 3 2026).
+  // {
+  //   title: "Scope Atlas - Mission Control for AI Coding Agents",
+  //   client: "Scope Atlas · founder product",
+  //   year: "2026",
+  //   tags: ["Product Design", "Full-Stack Development", "Cloud + AI Infrastructure"],
+  //   image: "/projects/scope-atlas/marketing-hero.webp",
+  //   imagePosition: "top left",
+  //   href: "/work/scope-atlas",
+  // },
   {
     title: "Allen Estates - A Luxury Boutique Booking Platform",
     client: "Allen Estates",

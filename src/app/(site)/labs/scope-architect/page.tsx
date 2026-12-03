@@ -219,8 +219,8 @@ export default function ScopeArchitectPage() {
               Intelligent SOW & Technical Roadmap Generator. Transforms vague
               discovery notes into <strong>bankable</strong>, high-fidelity
               project maps using AI-orchestrated logic.{" "}
-              <Link href="/work/scope-atlas" style={{ color: "var(--brand-orange)", textDecoration: "underline" }}>
-                Now Scope Atlas: view the case study →
+              <Link href="https://scopeatlas.app" target="_blank" rel="noopener noreferrer" style={{ color: "var(--brand-orange)", textDecoration: "underline" }}>
+                Now Scope Atlas: visit scopeatlas.app →
               </Link>
             </>
           }
