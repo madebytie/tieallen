@@ -5,33 +5,77 @@
   justify-content: center;
 }
 
-/* Matches the SVG's 312 × 632 viewBox */
+/* Matches the SVG's 312 × 573 viewBox */
 .device {
   position: relative;
   width: 100%;
-  max-width: 300px;
-  aspect-ratio: 312 / 632;
+  max-width: 320px;
+  aspect-ratio: 312 / 573;
   filter: drop-shadow(0 30px 40px rgba(6, 7, 30, 0.22));
 }
 
-/* The screen opening: x 16–296, y 16–616, corner radius 40 */
+/* The screen opening: x 16–296, y 16–557, corner radius 40.
+   Inside: status bar 38, app 479 (the screenshot's shape), home strip 24. */
 .screen {
   position: absolute;
   left: calc(16 / 312 * 100%);
-  top: calc(16 / 632 * 100%);
+  top: calc(16 / 573 * 100%);
   width: calc(280 / 312 * 100%);
-  height: calc(600 / 632 * 100%);
+  height: calc(541 / 573 * 100%);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: calc(40 / 280 * 100%) / calc(40 / 600 * 100%);
-  background: #f4f4f5;
+  border-radius: calc(40 / 280 * 100%) / calc(40 / 541 * 100%);
+  background: #fbfaf7;
+  container-type: inline-size;
 }
 
-.screen img {
+.status {
+  height: calc(38 / 541 * 100%);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9.5cqw 0 11cqw;
+  color: #1a1612;
+}
+
+.status span {
+  font-size: 4.6cqw;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.status svg { width: 8.6cqw; height: auto; }
+
+.app {
+  height: calc(479 / 541 * 100%);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.app img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  /* Crop from the top, never the bottom (the tab bar) */
+  object-position: bottom center;
+}
+
+.home {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fefefe;
+}
+
+.home span {
+  width: 36%;
+  height: 1.6cqw;
+  border-radius: 999px;
+  background: #1a1612;
 }
 
 .frame {
