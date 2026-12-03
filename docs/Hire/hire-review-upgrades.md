@@ -26,6 +26,18 @@ production AI products end to end, with live URLs as proof.**
 
 ### Identity rule (Tie, July 9): builder, NOT engineer — decided
 
+> **Revised 2026-12-02 (Tie reopened it; confirm):** for a technical role (the
+> Neothink opening, see §6b), Tie asked about adding "design engineer" or
+> "front-end & back-end dev" wording. Applied Claude's recommendation:
+> **capability wording yes** — "full-stack", "front end to back end",
+> database/cloud/AI — across the site, /hire, retainer copy, and all résumés;
+> **"Design Engineer" as a title still no** (reads as a front-end specialist and
+> pulls coding screens). Role titles stay role-shaped: /hire is "Lead Product
+> Designer · Full-Stack Builder", plus a new Technical Product Lead résumé. The
+> honesty line from July still holds and is now said out loud on the site: AI
+> coding agents do most of the typing; Tie owns direction, design, architecture,
+> and review. The "no coding-interview roles" filter below is unchanged.
+
 Tie's own words: not a hard-core programmer/coder/engineer — he designs and
 builds hard-core products end to end *with AI*, and does not want interviews
 that require writing code or "traditional nonsense." What he's shipped should
@@ -550,3 +562,65 @@ pipeline, sequencing). Cross-refs `docs/case-studies/` status matrix.
   facts), optional education line, TARGET ROLES alignment (pending lane
   confirm), CI² two-vs-three builds. Wellfound "looking for" copy drafted in
   session (soft version) — Tie finalizing.
+- **2026-12-02 — Site refresh + technical positioning (Neothink opening).**
+  Context: Neothink's new COO is looking for someone technical to lead product
+  features and merge disjointed platforms; she asked for Tie's résumé and rate.
+  Shipped locally (NOT committed/pushed — auto-deploy):
+  - **Scope Architect → Scope Atlas** (renamed Nov 2026, scopeatlas.app):
+    `/work/scope-atlas` case study rewritten (brand, site, product, hosted MCP,
+    GCP golden-image VMs → Vercel Sandbox), 308 redirects from the old URL and
+    asset paths, header/ventures/sitemap/hire data updated.
+  - **New `/work/subtle-energy` case study**: WordPress/WooCommerce → custom
+    Next.js + Supabase platform (33,000+ orders migrated, courses, community,
+    Claude support assistant + ticketing, coaching-transcript pipeline, CRM
+    cleanup). Credits the May 2026 foundation without naming anyone. Client
+    numbers are rounded; get the client's OK before wide distribution.
+  - **Home page copy pass** (cheesy/AI-sounding lines out): hero line, intro,
+    services, "How I work" (was "startup velocity"), roster title + fact fixes
+    ($50M fund, 150+ airports), CTA marquee, FAQ (honest AI-tools answer, fixed
+    broken /pricing link), pricing + retainer copy with front-end/back-end
+    wording, root/work metadata, and the Development service page.
+  - **Résumés:** all three now include Subtle Energy and Scope Atlas. New
+    `resume-technical.html` → `public/tie-love-resume-technical.pdf` (Technical
+    Product Lead | Full-Stack Development | AI Systems), the one to send for
+    Neothink. Kerning disabled in `resume.css` so PDF text extraction no longer
+    splits "T echnical"/"T ypeScript" (affected the old PDFs too). 2 pages each.
+  - Open flags: vizonos.com and capsole.io both return Vercel 402
+    DEPLOYMENT_DISABLED (and the site-wide Vizon tracker script 402s); the Capsole
+    /hire card has no screenshot (now a name tile); scopeatlas.app's hero mockup
+    still says "Scope Architect Platform"; LoreTorch/Vizon/Capsole statuses on
+    the résumés date from July; "Tie Allen" vs "Tie Love" in some metadata/alt text.
+  - **New `/work/porchlyte-success-path` case study** (same day): PorchLyte's
+    Social Media Success Path, a diagnostic-routed course with task cards and a
+    task-scoped AI coach, embedded in the WordPress membership through a plugin
+    and HMAC-signed SSO; also the shared sign-in/profile backbone for PorchLyte's
+    member AI tools. 4th on the home grid and /work, a /hire client card.
+    Screenshots are the real app run locally with a sample member and a sample AI
+    reply (every /api call answered in the browser, secrets overridden), so no
+    member data. Not on the résumés yet (they're full at 2 pages).
+- **Dec 3, 2026: home page pass for design + dev parity.**
+  - Hero: "Design to deploy. I'm a designer and full-stack developer. I build
+    software, websites, and brands, from the interface to the database." (The bold
+    line has to stay ~17 characters to fit on one line.)
+  - Pricing: Retainer is its own first tab, then Web Apps · Website · Branding ·
+    Funnel, one card at a time. Funnel adds GHL → Vizon OS migration and Vizon OS
+    customization.
+  - FAQ: added "What do you build with?" and "Can you work in an existing codebase
+    or with my team?"; timelines now match pricing.
+  - Agency-era projects (BCH, Permissionless, Windward) are now tagged Web
+    Development on home, the case studies, and /hire. Tie did the front-end and
+    back-end development on all of them.
+  - Client roster: LoreTorch removed (own product), sector renamed "Software &
+    Ecommerce". Logo strip now leads with Subtle Energy and PorchLyte, and every
+    logo has real alt text.
+  - Allen Estates titled "A Luxury Boutique Booking Platform". Its case-study body
+    still calls the site a "digital brochure and direct inquiry channel", so the two
+    need reconciling.
+  - Hero second line (Tie's wording): "Designer & full-stack developer. Software,
+    websites and brands from the interface to the database." Smaller size.
+  - **Project count 179+ → 184+** everywhere (home roster, /hire stat strip,
+    founder + leadership résumés and PDFs, resume-og). Tie: +3 new portfolio items
+    plus 2 more not shown on the site. The technical résumé has no project-count stat.
+  - Still open: Web Design is missing from the home services list; the AboutBio
+    section on home renders nothing (no bio passed in).
+

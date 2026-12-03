@@ -45,9 +45,9 @@ const ABOUT = [
 
 const VENTURES = [
   {
-    href: "https://scopearchitect.com",
-    label: "Scope Architect",
-    desc: "Mission control for AI",
+    href: "https://scopeatlas.app",
+    label: "Scope Atlas",
+    desc: "Mission control for AI agents",
   },
   {
     href: "https://vizonos.com",

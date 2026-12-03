@@ -31,18 +31,18 @@ export default function StartupVelocity() {
   const stats = [
     {
       value: "2+ Weeks",
-      title: "Time To Market",
-      desc: "Agencies take months. I operate on startup timelines. Rapid iteration and deployment without sacrificing high-end results.",
+      title: "Time to Launch",
+      desc: "A landing page or a brand can be done in a couple of weeks. Bigger products ship in stages, so you're using working software early instead of waiting months for a launch.",
     },
     {
       value: "1:1",
-      title: "Zero Handoffs",
-      desc: "One craftsman. End-to-end. I design the brand, design the interface, and build the systems. Working directly with me means zero lost context, fast feedback loops, and streamlined progress.",
+      title: "No Handoffs",
+      desc: "You work with the person doing the work. I design the brand and the interface, then build the front end, the back end, and the infrastructure, so nothing gets lost between a designer, a developer, and a project manager.",
     },
     {
       value: "Async",
-      title: "Signal Over Noise",
-      desc: "No weekly alignment meetings that waste your morning. I operate on deep work and asynchronous execution.",
+      title: "Written Updates",
+      desc: "Progress comes as written updates and preview links you can review on your own time. We get on a call when a decision needs one.",
     },
   ];
 
@@ -50,8 +50,8 @@ export default function StartupVelocity() {
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.eyebrow}>• The Standard</span>
-          <h2 className={styles.title}>Delivering at startup velocity.</h2>
+          <span className={styles.eyebrow}>• How I work</span>
+          <h2 className={styles.title}>One person, start to finish.</h2>
         </div>
 
         <div className={styles.grid} ref={gridRef}>

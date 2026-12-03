@@ -1,5 +1,6 @@
-// Renders both resume variants to PDFs (plus PNG proofs for visual review).
-// Re-run after editing resume.html, resume-leadership.html, or resume.css:
+// Renders all three resume variants to PDFs (plus PNG proofs for visual review).
+// Re-run after editing resume.html, resume-leadership.html, resume-technical.html,
+// or resume.css:
 //   node docs/Hire/generate-resume-pdf.mjs
 import { chromium } from "playwright";
 import { fileURLToPath } from "node:url";
@@ -20,6 +21,12 @@ const jobs = [
     html: "resume-leadership.html",
     pdf: path.join(root, "public/tie-love-resume-product-leadership.pdf"),
     png: path.join(here, "resume-leadership-proof.png"),
+  },
+  {
+    // Technical-lead variant for Technical Product Lead / full-stack product roles.
+    html: "resume-technical.html",
+    pdf: path.join(root, "public/tie-love-resume-technical.pdf"),
+    png: path.join(here, "resume-technical-proof.png"),
   },
 ];
 

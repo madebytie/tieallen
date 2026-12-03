@@ -18,12 +18,38 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "Subtle Energy",
+    client: "Subtle Energy Sciences",
+    year: "2026",
+    tags: ["Platform Migration", "Full-Stack Development", "AI Features"],
+    image: "/projects/subtle-energy/home-hero.webp",
+    href: "/work/subtle-energy",
+  },
+  {
+    title: "Scope Atlas",
+    client: "Scope Atlas · founder product",
+    year: "2026",
+    tags: ["Product Design", "Full-Stack Development", "Cloud + AI Infrastructure"],
+    image: "/projects/scope-atlas/marketing-hero.webp",
+    imagePosition: "top left",
+    href: "/work/scope-atlas",
+  },
+  {
     title: "Allen Estates",
     client: "Allen Estates",
     year: "2024",
     tags: ["Brand Identity", "Web Design", "Web Development"],
     image: "/projects/allen-estates/hero.webp",
     href: "/work/allen-estates",
+  },
+  {
+    title: "PorchLyte Success Path",
+    client: "PorchLyte",
+    year: "2026",
+    tags: ["Product Design", "Full-Stack Development", "AI Features"],
+    image: "/projects/porchlyte-success-path/roadmap.webp",
+    imagePosition: "top left",
+    href: "/work/porchlyte-success-path",
   },
   {
     title: "Windward Tech District",

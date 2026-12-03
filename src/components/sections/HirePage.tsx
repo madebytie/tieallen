@@ -283,8 +283,10 @@ function FeaturedProduct({ product }: { product: HireProduct }) {
               />
             </div>
           ) : (
+            // No screenshot yet (see the PLACEHOLDER note in hire-portfolio.ts):
+            // show a plain name tile so visitors don't see an unfinished slot.
             <div className={`${styles.featuredImageWrap} ${styles.imagePlaceholder}`}>
-              <span>[SCREENSHOT: {product.label} product UI]</span>
+              <span>{product.label}</span>
             </div>
           )}
         </div>
@@ -352,7 +354,7 @@ function ClientCard({ project }: { project: (typeof HIRE_CLIENT_WORK)[0] }) {
             style={{
               backgroundImage: `url(${project.image})`,
               backgroundSize: "cover",
-              backgroundPosition: "center",
+              backgroundPosition: project.imagePosition ?? "center",
             }}
           />
         )}
@@ -425,8 +427,8 @@ function StackSection() {
       <span className={styles.eyebrow}>Tools & stack</span>
       <h2 className={styles.sectionTitle}>Design through deployment.</h2>
       <p className={styles.sectionBody}>
-        Tools I use daily across design, production infra, real-time collaboration,
-        and AI integration. The stack behind four shipped platforms.
+        The stack behind four founder platforms and the Subtle Energy rebuild:
+        front end, back end, data, infrastructure, and AI.
       </p>
       <div className={styles.stackGrid}>
         {HIRE_STACK.map((group) => (
@@ -531,8 +533,8 @@ export default function HirePage() {
             <span className={styles.eyebrow}>Open to</span>
             <h2 className={styles.sectionTitle}>Roles I&apos;m targeting.</h2>
             <p className={styles.sectionBody}>
-              Design-first product leadership roles where I own 0→1 systems, ship
-              AI-native experiences, and drive outcomes.
+              Product leadership roles where I own a product end to end: the
+              direction, the design, and the build, including the AI features.
             </p>
             <div className={styles.rolesList}>
               {HIRE_ROLES.map((role) => (
@@ -553,10 +555,10 @@ export default function HirePage() {
               Real products. In production.
             </h2>
             <p className={styles.sectionBody}>
-              Four founder platforms: Scope Architect is live, LoreTorch is launching now,
-              and Vizon OS and Capsole are in private beta. On each one I owned brand,
-              marketing website, product design, platform design, and AI-orchestrated
-              development.
+              Four founder platforms: Scope Atlas is live, LoreTorch is launching now,
+              and Vizon OS and Capsole are in private beta. On each one I owned the brand,
+              marketing website, product design, and full-stack development, from the
+              database to the AI features.
             </p>
 
             {HIRE_PRODUCTS.map((product) => (
@@ -583,11 +585,13 @@ export default function HirePage() {
           <section id="client-work" className={styles.section}>
             <span className={styles.eyebrow}>Selected client work</span>
             <h2 className={styles.sectionTitle}>
-              18 years of 0→1 client launches.
+              18 years of client launches.
             </h2>
             <p className={styles.sectionBody}>
-              A few client launches from my agency years. Brand, website, and growth
-              systems, usually built from scratch on tight timelines.
+              The platforms I&apos;ve built for Subtle Energy and PorchLyte this year,
+              and a few launches from my agency years, where I did the brand, the
+              design, and the front-end and back-end development, usually on tight
+              timelines.
             </p>
             <div className={styles.clientGrid}>
               {HIRE_CLIENT_WORK.map((project) => (
@@ -621,9 +625,9 @@ export default function HirePage() {
                 Let&apos;s talk about what you&apos;re building.
               </h3>
               <p className={styles.contactBody}>
-                Pull up Scope Architect or LoreTorch and I&apos;ll walk you through how
-                I built each one, from idea to production. Or send me your product and
-                I&apos;ll tell you the first thing I&apos;d improve.
+                Pull up Scope Atlas or subtle.energy and I&apos;ll walk you through how
+                I built each one, from the data model to production. Or send me your
+                product and I&apos;ll tell you the first thing I&apos;d improve.
               </p>
               <div className={styles.contactCtas}>
                 <Button

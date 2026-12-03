@@ -1,4 +1,4 @@
-/* Shared styles for both resume variants (founder + product-leadership).
+/* Shared styles for all resume variants (founder, product-leadership, technical).
    Edit here once; both HTML files link it. Regenerate PDFs with
    node docs/Hire/generate-resume-pdf.mjs */
 
@@ -66,6 +66,10 @@ html, body {
   font-size: 9.7pt;
   line-height: 1.48;
   -webkit-print-color-adjust: exact;
+  /* Kerning makes Chrome split runs at tight pairs like "Te"/"Ty", and PDF text
+     extractors (ATS parsers, Preview) then read "T echnical", "T ypeScript".
+     Unkerned glyphs keep every word one run, so the text layer stays searchable. */
+  font-kerning: none;
 }
 
 .page { width: 100%; }
@@ -296,3 +300,10 @@ li strong, .entry-desc strong { color: var(--ink); font-weight: 600; }
 }
 
 .product-tech strong { color: var(--body); font-weight: 600; }
+
+/* Entry-level stack line (technical version), outside a .product block */
+.entry > .product-tech { margin-top: 3pt; }
+
+/* ---- Grouped tools (technical version) ---- */
+.tools p + p { margin-top: 1.5pt; }
+.tools strong { color: var(--ink); font-weight: 600; }

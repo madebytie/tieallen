@@ -20,7 +20,7 @@ export default function PermissionlessVentures() {
     <>
       <ProjectHero
         title="BITMAIN's $50M Crypto VC Fund"
-        tags={["Brand Identity", "Web Design"]}
+        tags={["Brand Identity", "Web Design", "Web Development"]}
         image="/projects/permissionless/hero-bg.png"
         video="/projects/permissionless/Screen-Recording-2019-09-22-at-8.09.23-PM.mov"
       />

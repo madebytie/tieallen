@@ -17,12 +17,38 @@ interface Project {
 
 const featuredProjects: Project[] = [
   {
-    title: "Allen Estates",
+    title: "Subtle Energy - WordPress to a Custom Commerce, Course & AI Platform",
+    client: "Subtle Energy Sciences",
+    year: "2026",
+    tags: ["Platform Migration", "Full-Stack Development", "AI Features"],
+    image: "/projects/subtle-energy/home-hero.webp",
+    href: "/work/subtle-energy",
+  },
+  {
+    title: "Scope Atlas - Mission Control for AI Coding Agents",
+    client: "Scope Atlas · founder product",
+    year: "2026",
+    tags: ["Product Design", "Full-Stack Development", "Cloud + AI Infrastructure"],
+    image: "/projects/scope-atlas/marketing-hero.webp",
+    imagePosition: "top left",
+    href: "/work/scope-atlas",
+  },
+  {
+    title: "Allen Estates - A Luxury Boutique Booking Platform",
     client: "Allen Estates",
     year: "2024",
     tags: ["Brand Identity", "Web Design", "Web Development"],
     image: "/projects/allen-estates/hero.webp",
     href: "/work/allen-estates",
+  },
+  {
+    title: "PorchLyte Success Path - A Course With an AI Coach on Every Task",
+    client: "PorchLyte",
+    year: "2026",
+    tags: ["Product Design", "Full-Stack Development", "AI Features"],
+    image: "/projects/porchlyte-success-path/roadmap.webp",
+    imagePosition: "top left",
+    href: "/work/porchlyte-success-path",
   },
   {
     title: "Windward Tech District, the tech hub of the south",
@@ -46,7 +72,7 @@ const featuredProjects: Project[] = [
     title: "BCH Devcon - A Global Bitcoin Hackathon Series",
     client: "Bitmain",
     year: "2024",
-    tags: ["Brand Identity", "Web Design", "Growth & Automation"],
+    tags: ["Brand Identity", "Web Design", "Web Development", "Growth & Automation"],
     image: "/projects/bch-devcon/bch-event-badge.png",
     href: "/work/bch-devcon",
   },
@@ -54,7 +80,7 @@ const featuredProjects: Project[] = [
     title: "Permissionless Ventures - Crypto Focused VC Fund",
     client: "Bitmain",
     year: "2024",
-    tags: ["Brand Identity", "Web Design"],
+    tags: ["Brand Identity", "Web Design", "Web Development"],
     image: "/projects/permissionless/hero-bg.png",
     video:
       "/projects/permissionless/Screen-Recording-2019-09-22-at-8.09.23-PM.mov",
@@ -89,7 +115,7 @@ export default function FeaturedProjects() {
         <div className={styles.projectsHeader}>
           <div className={styles.projectsHeaderLeft}>
             <span className={styles.projectsLabel}>Featured Work</span>
-            <h2 className={styles.projectsTitle}>Some of my projects</h2>
+            <h2 className={styles.projectsTitle}>Selected work</h2>
           </div>
         </div>
 

@@ -14,43 +14,60 @@ const faqData: FAQItem[] = [
     question: "What services do you offer?",
     answer: (
       <>
-        I offer full-service execution across{" "}
         <Link href="/services/branding" className={styles.faqLink}>Branding</Link>,{" "}
         <Link href="/services/product-design" className={styles.faqLink}>Product Design</Link>,{" "}
         <Link href="/services/web-design" className={styles.faqLink}>Web Design</Link>,{" "}
-        and custom <Link href="/services/development" className={styles.faqLink}>Development</Link>.{" "}
-        Whether it&apos;s a 0→1 product, a high-converting <Link href="/services/web-design" className={styles.faqLink}>landing page</Link>,
-        or <Link href="/services/crm-automation" className={styles.faqLink}>CRM + Automation</Link>,{" "}
-        I handle the entire pipeline. You can see a full breakdown of what I
-        can do for you on my <Link href="/services" className={styles.faqLink}>services page</Link>.
+        <Link href="/services/development" className={styles.faqLink}>Development</Link>{" "}
+        (front end and back end), and{" "}
+        <Link href="/services/crm-automation" className={styles.faqLink}>CRM + Automation</Link>.{" "}
+        Most projects combine a few of these, like a new brand and website, or a product
+        designed and built from scratch. The{" "}
+        <Link href="/services" className={styles.faqLink}>services page</Link> has the full breakdown.
       </>
     ),
   },
   {
     question: "Do you outsource any work?",
     answer:
-      "No, I don't outsource any of my core design or development services. I personally execute every pixel and line of code for your project to ensure the highest quality. For specialized assets like professional photography or videography, I typically work with assets provided by you or can recommend partners to help.",
+      "No. I do the design and development myself, and I use AI coding tools the way a small team would, to write and test code faster. I review everything that ships. For photography or video, I work with assets you provide or recommend people I trust.",
   },
   {
     question: "How much does a website cost?",
     answer: (
       <>
-        Every project is unique, so I don&apos;t have set fixed prices. However, my custom project 
-        engagements generally start around $10,000 and increase based on complexity and scope. 
-        You can find more information about my general investment levels in the{" "}
-        <Link href="/pricing" className={styles.faqLink}>pricing section</Link>.
+        It depends on the scope. Custom websites generally start around $10,000, and web apps
+        around $15,000. The{" "}
+        <Link href="/#pricing" className={styles.faqLink}>pricing section</Link> has starting
+        prices for each type of project, plus the monthly retainer.
       </>
     ),
   },
   {
     question: "How long does a typical project take?",
     answer:
-      "Timelines depend on the scale of the build. A focused landing page or brand sprint can be done in 1–2 weeks, while full product builds typically run 4–8 weeks. I'll give you a precise timeline once I've reviewed your brief.",
+      "A brand usually takes 2–3 weeks and a marketing website 3–4. Web apps and larger platforms ship in stages, so you're using working software within the first few weeks instead of waiting on one big launch. I'll give you a real timeline once I've read your brief.",
+  },
+  {
+    question: "What do you build with?",
+    answer:
+      "Most of what I build runs on Next.js, React, and TypeScript, with Supabase Postgres for the database and auth, Stripe for payments, and Vercel or Google Cloud for hosting. AI features use the Anthropic and OpenAI APIs. I also work in WordPress, WooCommerce, and GoHighLevel, often to move a business off them.",
+  },
+  {
+    question: "Can you work in an existing codebase or with my team?",
+    answer: (
+      <>
+        Yes. On <Link href="/work/subtle-energy" className={styles.faqLink}>Subtle Energy</Link>{" "}
+        I picked up a codebase another developer had started and built the platform from there.
+        I can work inside your repo and conventions, alongside your developers or on my own. If
+        you have separate systems that need to become one, migrations are a big part of my recent
+        work, like moving 33,000+ orders off WooCommerce without losing a customer&apos;s history.
+      </>
+    ),
   },
   {
     question: "Do you work with startups or established companies?",
     answer:
-      "Both. I specialize in working with ambitious startups and growing companies that value high-end design and seamless user experiences. If you're serious about building something exceptional, we'll be a great fit.",
+      "Both. Startups usually need a brand, a website, or a product built from zero. Established companies usually need something they already have redesigned, rebuilt, or moved onto a better platform, like Subtle Energy's move off WordPress.",
   },
   {
     question: "How do I get started?",

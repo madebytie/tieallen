@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import HirePage from "@/components/sections/HirePage";
 
-const title = "Tie Love · Lead Product Designer · Founding Designer · AI Product Builder";
+const title = "Tie Love · Lead Product Designer · Full-Stack Builder · AI Products";
 const description =
-  "Lead Product Designer and AI Product Builder open to Principal Product Designer, Founding Designer, and AI Product Lead roles. Four production platforms designed and shipped solo, brand through deployment.";
+  "Lead Product Designer and full-stack builder: product design, front end, back end, cloud infrastructure, and AI features. Four founder platforms shipped solo, plus the custom commerce and course platform I lead for Subtle Energy.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         url: "/assets/tie-sitting-infront-logo.png",
         width: 1200,
         height: 630,
-        alt: "Tie Love, Lead Product Designer and AI Product Builder",
+        alt: "Tie Love, Lead Product Designer and full-stack builder",
       },
     ],
   },

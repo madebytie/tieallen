@@ -48,8 +48,8 @@ export default function ProductDesignPage() {
         ]}
         cta={{ label: "Start your project", href: "/start" }}
         image={{
-          src: "/projects/scope-architect/command-center.png",
-          alt: "Scope Architect command center product UI",
+          src: "/projects/scope-atlas/command-center.png",
+          alt: "Scope Atlas command center product UI",
         }}
       />
       <ServiceBreakdown
@@ -138,8 +138,8 @@ export default function ProductDesignPage() {
         ]}
         cta={{ label: "See my work", href: "/work" }}
         image={{
-          src: "/projects/scope-architect/scope-task.png",
-          alt: "Scope Architect product task view",
+          src: "/projects/scope-atlas/scope-task.png",
+          alt: "Scope Atlas product task view",
         }}
       />
     </main>

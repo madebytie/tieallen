@@ -30,6 +30,7 @@ export interface HireClientProject {
   outcome: string;
   tags: string[];
   image: string;
+  imagePosition?: string;
   video?: string;
   videoSpeed?: number;
   href: string;
@@ -43,14 +44,14 @@ export interface HireTestimonial {
 
 export const HIRE_POSITIONING = {
   name: "Tie Love",
-  title: "Lead Product Designer · AI Product Builder",
-  subtitle: "0→1 products · AI-native systems · brand through production",
+  title: "Lead Product Designer · Full-Stack Builder",
+  subtitle: "Product design · full-stack development · AI systems",
   status: "Open to full-time roles",
   headline: "I design and ship complex products end to end.",
   intro:
-    "I'm a designer and builder with range across the whole product. My roots are in brand systems, UI and website design, and the development to ship them, for clients from startups to enterprise. Over 18 years that grew into designing and building complete products end to end. As a founder I've launched four production-grade platforms on my own: brand, product, platform, and the AI-orchestrated development behind them. Every one is live and on this page. Inside a team I bring the same range and ownership. I work close to engineering, move quickly, and get AI-native features into production.",
+    "I'm a designer and builder with range across the whole product. My roots are in brand systems, UI and website design, and the development to ship them, for clients from startups to enterprise. Over 18 years that grew into designing and building complete products, front end to back end: the interface, the data model, the APIs, the cloud infrastructure, and the AI features. As a founder I've launched four production-grade platforms on my own, and for Subtle Energy I moved a WordPress and WooCommerce business onto a custom platform I still lead. Inside a team I bring the same range and ownership: I can set product direction, design the feature, and build it.",
   photo: "/assets/tie-sitting-infront-logo.png",
-  photoAlt: "Tie Love, Lead Product Designer, seated in front of the made by tie logo",
+  photoAlt: "Tie Love, Lead Product Designer and full-stack builder, seated in front of the made by tie logo",
   linkedin: "https://www.linkedin.com/in/tielove/",
   email: "mailto:tie@madebytie.com",
   book: "/book",
@@ -68,11 +69,11 @@ export const HIRE_LOCATION = [
 export const HIRE_EXPERTISE = [
   { label: "18 years in product & design", highlight: true },
   { label: "0→1 product ownership" },
-  { label: "Brand & design systems" },
   { label: "Product design & UX" },
-  { label: "Platform design" },
-  { label: "AI-orchestrated development" },
-  { label: "AI-native product strategy" },
+  { label: "Full-stack development" },
+  { label: "Platform migrations" },
+  { label: "AI features & agents" },
+  { label: "Brand & design systems" },
 ];
 
 export interface HireStackGroup {
@@ -86,20 +87,24 @@ export const HIRE_STACK: HireStackGroup[] = [
     items: ["Figma", "Adobe Creative Cloud"],
   },
   {
-    category: "Frontend",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    category: "Front end",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Expo"],
   },
   {
-    category: "Backend & infra",
-    items: ["Vercel", "Supabase", "Google Cloud", "AWS", "Railway", "Cloudflare"],
+    category: "Back end & data",
+    items: ["Supabase", "Postgres + RLS", "Server Actions & APIs", "Turborepo", "Upstash Redis"],
+  },
+  {
+    category: "Cloud & infra",
+    items: ["Vercel", "Vercel Sandbox", "Google Cloud", "AWS S3", "Cloudflare", "Railway"],
   },
   {
     category: "Platforms & services",
-    items: ["WordPress", "Resend", "SendGrid", "Stripe", "LiveKit", "TipTap"],
+    items: ["Stripe", "Resend", "Mux", "LiveKit", "TipTap", "WordPress"],
   },
   {
-    category: "AI APIs",
-    items: ["OpenAI API", "Anthropic API", "Gemini API", "Vercel AI SDK"],
+    category: "AI",
+    items: ["Anthropic API", "OpenAI API", "Gemini API", "Vercel AI SDK", "MCP servers"],
   },
   {
     category: "AI dev & orchestration",
@@ -109,23 +114,23 @@ export const HIRE_STACK: HireStackGroup[] = [
 
 export const HIRE_STATS = [
   { value: 4, suffix: "", label: "founder products shipped" },
-  { value: 179, suffix: "+", label: "projects delivered" },
+  { value: 184, suffix: "+", label: "projects delivered" },
   { value: 18, suffix: "Y", label: "years in design & product" },
 ];
 
 export const HIRE_HOW_I_WORK =
-  "I use AI-driven engineering pipelines to move at the speed of a full product team. I own the design, platform, and product direction, and AI handles the bulk of the implementation. That lets one person take a product from idea to production without the usual handoffs.";
+  "I build the way a small product team does, with AI coding agents doing most of the typing. I own the product direction, the design, the architecture, the review, and what ships to production, front end to back end. That lets one person take a feature or a whole platform from idea to production without the usual handoffs.";
 
 export const HIRE_PILLARS = [
   {
     value: "0→1",
     title: "Full Product Ownership",
-    desc: "Brand, marketing website, product design, platform design, and production deployment. One owner from first idea to live deployment, no handoffs.",
+    desc: "Brand, website, product design, front-end and back-end development, and production deployment. One owner from first idea to live product, no handoffs.",
   },
   {
     value: "AI",
-    title: "AI-Orchestrated Execution",
-    desc: "I integrate AI into product experiences and development workflows to reduce friction and ship faster, from autonomous agents to cloud sandboxes and intelligent scoping.",
+    title: "AI in the Product and the Process",
+    desc: "I ship AI features to production, like a support assistant with account tools and coaching-transcript extraction, and I build with AI coding agents running in cloud sandboxes I set up myself.",
   },
   {
     value: "Teams",
@@ -136,24 +141,24 @@ export const HIRE_PILLARS = [
 
 export const HIRE_PRODUCTS: HireProduct[] = [
   {
-    slug: "scope-architect",
-    label: "Scope Architect",
+    slug: "scope-atlas",
+    label: "Scope Atlas",
     status: "Launched 2026",
     positioning: "Dev tooling + agent infrastructure",
     headline: "Mission control for building with AI.",
-    body: "Scope Architect turns a raw idea into an agent-ready plan, hands the work to coding agents over MCP, and keeps every task, token, and PR visible as the build moves. I designed and built the full product: brand, marketing website, product UX, and the orchestration layer (scoping engine, cloud sandbox execution, context management, and BYOK). It's the same product category as Vercel Sandbox and agent platforms.",
-    image: "/projects/scope-architect/command-center.png",
+    body: "Scope Atlas (formerly Scope Architect) turns an idea or a GitHub repo into a plan agents can execute, hands the work to coding agents over a hosted MCP server, and runs tasks in cloud sandboxes that open pull requests. I designed and built all of it: the brand, the marketing website, the product, and the infrastructure underneath, including multi-provider AI, usage metering, Stripe billing, and the sandbox runtime.",
+    image: "/projects/scope-atlas/command-center.png",
     imageAlt:
-      "Scope Architect Command Center showing live task execution across modules and agents",
+      "Scope Atlas board showing live task execution across modules and agents",
     tags: ["Dev Tooling", "Agent Orchestration", "MCP + Cloud Sandboxes"],
-    href: "/work/scope-architect",
-    externalHref: "https://scopearchitect.com",
+    href: "/work/scope-atlas",
+    externalHref: "https://scopeatlas.app",
     // PLACEHOLDER: drop the demo video URL into src (YouTube, Mux, or self-hosted MP4). Slot renders once src is set.
-    video: { src: "", poster: "/projects/scope-architect/command-center.png" },
+    video: { src: "", poster: "/projects/scope-atlas/command-center.png" },
     info: [
       { label: "01", value: "Brand, website, and product design" },
-      { label: "02", value: "MCP handoff + cloud sandboxes" },
-      { label: "03", value: "Context engine + BYOK" },
+      { label: "02", value: "Hosted MCP + cloud sandbox runs" },
+      { label: "03", value: "Multi-provider AI + usage metering" },
     ],
     outcomes: [
       {
@@ -169,12 +174,12 @@ export const HIRE_PRODUCTS: HireProduct[] = [
       {
         label: "Platform",
         value:
-          "Structured scoping engine with Zod-validated schemas, MCP handoff to coding agents, cloud sandbox execution, context and memory management, and BYOK across providers.",
+          "Structured scoping engine, a hosted MCP server with OAuth, parallel cloud runs in isolated sandboxes with budgets and approval gates, context and memory management, and BYOK across Anthropic, OpenAI, Google, and xAI.",
       },
       {
         label: "Outcome",
         value:
-          "Live in production: a raw idea becomes an agent-ready plan in minutes, and the build stays visible and on-thread from scope to merged PR.",
+          "Live at scopeatlas.app with paid plans: a raw idea becomes an agent-ready plan in minutes, and the build stays visible from scope to merged PR.",
       },
     ],
   },
@@ -313,14 +318,31 @@ export const HIRE_TESTIMONIALS: HireTestimonial[] = [
 ];
 
 export const HIRE_CLIENT_WORK: HireClientProject[] = [
-  // PLACEHOLDER: add a recent client project here to lead the row, e.g.
-  // { title: "[RECENT CLIENT PROJECT]", client: "...", outcome: "...", tags: [...], image: "...", href: "..." },
+  {
+    title: "WordPress store to a custom commerce, course, and AI platform",
+    client: "Subtle Energy Sciences · 2026–present",
+    outcome:
+      "I led the migration off WordPress and WooCommerce (33,000+ orders reconciled) and built what the business runs on now: courses, community, Stripe checkout, an AI support assistant with ticketing, and coaching tools.",
+    tags: ["Platform Migration", "Full-Stack", "AI Features"],
+    image: "/projects/subtle-energy/home-hero.webp",
+    href: "/work/subtle-energy",
+  },
+  {
+    title: "A real estate marketing course with an AI coach on every task",
+    client: "PorchLyte · 2026",
+    outcome:
+      "I turned a lesson-page course into a guided product: a diagnostic picks each agent's next step, task cards track the work, and an AI coach helps with each task. It runs inside PorchLyte's WordPress membership through a plugin and single sign-on I built.",
+    tags: ["Product Design", "Full-Stack", "AI Features"],
+    image: "/projects/porchlyte-success-path/roadmap.webp",
+    imagePosition: "left top",
+    href: "/work/porchlyte-success-path",
+  },
   {
     title: "Global hackathon series, 0 to launch in 2 weeks",
     client: "BCH Devcon · Bitmain",
     outcome:
       "Bitmain needed a global hackathon brand, website, and growth automation from zero. I delivered the full identity, website, and launch systems inside a two-week runway.",
-    tags: ["0→1 Launch", "Brand", "Growth Systems"],
+    tags: ["0→1 Launch", "Brand", "Web Development"],
     image: "/projects/bch-devcon/bch-event-badge.png",
     href: "/work/bch-devcon",
   },
@@ -328,8 +350,8 @@ export const HIRE_CLIENT_WORK: HireClientProject[] = [
     title: "$50M crypto VC fund, brand and website in 3 weeks",
     client: "Permissionless Ventures · Bitmain",
     outcome:
-      "A fund launch that needed to look institutional and move at startup speed. Full brand system and marketing website shipped in three weeks.",
-    tags: ["Brand", "Product Marketing", "Velocity"],
+      "A fund launch that needed to look institutional and move at startup speed. Brand system and marketing website, both designed and developed by me, shipped in three weeks.",
+    tags: ["Brand", "Web Design", "Web Development"],
     image: "/projects/permissionless/hero-bg.png",
     video: "/projects/permissionless/Screen-Recording-2019-09-22-at-8.09.23-PM.mov",
     href: "/work/permissionless-ventures",
@@ -339,7 +361,7 @@ export const HIRE_CLIENT_WORK: HireClientProject[] = [
     client: "Windward Tech District · Alpharetta",
     outcome:
       "Positioned Alpharetta's tech corridor as a credible innovation hub with brand, launch website, and ecosystem storytelling delivered in four weeks.",
-    tags: ["Ecosystem Design", "Brand", "Web"],
+    tags: ["Brand", "Web Design", "Web Development"],
     image: "/projects/windward-tech-district/culture-screenshot.png",
     video: "/projects/windward-tech-district/home-page-animated-section.mov",
     videoSpeed: 0.33,
@@ -348,15 +370,16 @@ export const HIRE_CLIENT_WORK: HireClientProject[] = [
 ];
 
 export const HIRE_ROLES = [
-  "Principal Product Designer",
   "Lead Product Designer",
+  "Technical Product Lead",
   "Founding Designer",
   "AI Product Lead",
+  "Principal Product Designer",
   "Founder in Residence",
 ];
 
 export const HIRE_ROLES_NOTE =
-  "I'm also open to design-led founding roles where 0→1 ownership is the job.";
+  "I'm also open to founding roles where 0→1 ownership is the job, and to technical lead roles consolidating products that grew across too many systems.";
 
 export const HIRE_SECTIONS = [
   { id: "overview", label: "Overview" },

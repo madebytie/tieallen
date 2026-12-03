@@ -44,7 +44,7 @@ export default function Introduction() {
 
         {/* Large Statement */}
         <h2 className={styles.statement}>
-          <span className={styles.statementBold}>I design and build premium brands, websites, applications and funnels from end-to-end.</span>
+          <span className={styles.statementBold}>I design digital products and then build them, from the first sketch to the production code.</span>
         </h2>
 
         {/* Separator Icon */}
@@ -54,7 +54,7 @@ export default function Introduction() {
 
         {/* Description Text */}
         <p className={styles.description}>
-          With over 18 years of industry expertise, I specialize in transforming chaos into order—elevating ambitious ideas into high-impact brands and world-class digital experiences.
+          For 18 years I&apos;ve worked with startups, a city government, manufacturers, and global tech brands. Most projects now are complete products: the interface, the database, the cloud setup, and the AI features, like the commerce and course platform I built for Subtle Energy.
         </p>
 
         {/* Call to Action */}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import styles from "./call-to-action.module.css";
 
 const TOP_TEXT = "Start your project.";
-const BOTTOM_TEXT = "Let's build greatness.";
+const BOTTOM_TEXT = "Let's build it.";
 
 function ArrowIcon() {
   return (

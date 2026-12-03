@@ -46,7 +46,7 @@ export default function CapsoleCaseStudy() {
         eyebrow="• Problem"
         heading="Agencies run on duct tape and hope"
         body="Client discovery happens in one tool. Scoping in another. Project execution in a third. Client updates in email. Invoicing somewhere else entirely. Context breaks at every seam — and studios pay for it in margin erosion, miscommunication, and senior time spent on coordination instead of craft."
-        body2="After building Scope Architect to solve the scoping layer, Capsole extends that thinking across the full agency lifecycle — from first call to final delivery."
+        body2="After building Scope Atlas (then Scope Architect) to solve the scoping layer, Capsole extends that thinking across the full agency lifecycle — from first call to final delivery."
       />
 
       <CaseStudySplitContent
@@ -54,7 +54,7 @@ export default function CapsoleCaseStudy() {
         eyebrow="• Product Design"
         heading="One system for how agencies actually work"
         body="The UX is designed around agency workflows, not generic project management. Client portals, internal delivery views, scoping integration, and team capacity — all sharing one data model so context never breaks between phases."
-        body2="Brand and product identity follow the same architectural precision as Scope Architect: calm, confident, technical without being cold. Built to earn trust from agency principals who've been burned by tools that promise everything and deliver spreadsheets."
+        body2="Brand and product identity follow the same architectural precision as Scope Atlas: calm, confident, technical without being cold. Built to earn trust from agency principals who've been burned by tools that promise everything and deliver spreadsheets."
         bgColor="var(--bg-secondary)"
       />
 
@@ -63,7 +63,7 @@ export default function CapsoleCaseStudy() {
         eyebrow="• AI Integration"
         heading="Intelligent workflows across the agency lifecycle"
         body="AI assists where agencies lose the most time: scoping decomposition, status synthesis, client communication drafts, and risk flagging on projects approaching scope creep. The AI layer reads across client, project, and team context — not isolated prompts."
-        body2="Capsole shares DNA with Scope Architect's calibration engine and Vizon OS's unified workspace model — three products solving different layers of the same problem: context fragmentation in how modern teams operate."
+        body2="Capsole shares DNA with Scope Atlas's scoping engine and Vizon OS's unified workspace model — three products solving different layers of the same problem: context fragmentation in how modern teams operate."
       />
 
       <CaseStudySplitContent
@@ -71,7 +71,7 @@ export default function CapsoleCaseStudy() {
         eyebrow="• Outcomes"
         heading="Less coordination overhead, more billable craft"
         body="Reduced context-switching between tools. Clearer client communication. Scoping that connects directly to delivery tracking. A system built by someone who has run the work, not observed it from a product management deck."
-        body2="Capsole is in active development — the product thesis is validated by Scope Architect's scoping layer and nearly two decades of agency execution."
+        body2="Capsole is in active development — the product thesis is validated by Scope Atlas's scoping layer and nearly two decades of agency execution."
         bgColor="var(--bg-secondary)"
       />
 

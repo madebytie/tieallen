@@ -27,7 +27,7 @@ const SERVICES = [
       "Websites",
       "Prototyping",
     ],
-    image: "/projects/scope-architect/command-center.png",
+    image: "/projects/scope-atlas/command-center.png",
   },
   {
     headline: "Web Design",

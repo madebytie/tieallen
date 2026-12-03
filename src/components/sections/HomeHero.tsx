@@ -46,10 +46,10 @@ export default function HomeHero() {
 
           <h1 className={styles.homeHeroTitle}>
             <span className={`${styles.titleLine} ${styles.titleLineBold}`}>
-              Concept to scale.
+              Design to deploy.
             </span>
             <span className={styles.titleLine}>
-              One craftsman. Brand, web, and product - end-to-end, at startup velocity.
+              Designer &amp; full-stack developer. Software, websites and brands from the interface to the&nbsp;database.
             </span>
           </h1>
 

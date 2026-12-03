@@ -20,7 +20,7 @@ export default function BCHDevcon() {
     <>
       <ProjectHero
         title="Global Bitcoin Hackathon Series"
-        tags={["Brand Identity", "Web Design", "Growth & Automation"]}
+        tags={["Brand Identity", "Web Design", "Web Development", "Growth & Automation"]}
         image="/projects/bch-devcon/bch-event-badge.png"
         imagePosition="top center"
       />

@@ -9,11 +9,11 @@ export const metadata: Metadata = {
     template: "%s | made by tie",
   },
   description:
-    "I design, build, and scale premium digital products - from concept through launch and beyond.",
+    "I design and build brands, websites, and software, front end to back end. 18 years with startups, city government, manufacturers, and global tech brands.",
   openGraph: {
     title: "made by tie | Concept to Scale",
     description:
-      "I design, build, and scale premium digital products - from concept through launch and beyond.",
+      "I design and build brands, websites, and software, front end to back end. 18 years with startups, city government, manufacturers, and global tech brands.",
     url: "https://madebytie.com",
     siteName: "made by tie",
     locale: "en_US",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "made by tie | Concept to Scale",
     description:
-      "I design, build, and scale premium digital products - from concept through launch and beyond.",
+      "I design and build brands, websites, and software, front end to back end. 18 years with startups, city government, manufacturers, and global tech brands.",
     images: ["/assets/tie-sitting-infront-logo.png"],
   },
   alternates: {

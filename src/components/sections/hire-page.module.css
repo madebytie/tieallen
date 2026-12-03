@@ -677,11 +677,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-style: dashed;
-  border-color: var(--border-strong);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  border-color: #0a0a0a;
+  background-color: #0a0a0a;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.03em;
+  color: #ffffff;
   text-align: center;
   padding: 1rem;
 }

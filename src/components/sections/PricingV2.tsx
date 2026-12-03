@@ -23,16 +23,31 @@ function ClockIcon() {
 
 const tabs = [
   {
+    id: "saas",
+    label: "Web Apps",
+    title: "Web App",
+    timeline: "Custom",
+    price: "$15,000+",
+    description: "Web apps and SaaS products, designed and built front end to back end: the interface, the database, payments, AI features, and the cloud setup to run it.",
+    features: [
+      "Product strategy, UX, and interface design",
+      "Front end: Next.js, React, TypeScript",
+      "Back end: Postgres, auth, APIs, and payments",
+      "AI features: assistants, data extraction, agents",
+      "Cloud deployment and ongoing iteration",
+    ],
+  },
+  {
     id: "website",
     label: "Website",
     title: "Web Design & Dev",
     timeline: "3–4 Weeks",
     price: "$10,000+",
-    description: "Marketing websites built to convert. Strategy, design, and development in one shop - so the brand voice carries through every pixel.",
+    description: "Marketing websites, from strategy and design to a custom-built front end. One person does all of it, so the design you approve is the site that ships.",
     features: [
       "Strategy, wireframes, and UX mapping",
       "High-fidelity visual design and art direction",
-      "Responsive frontend, custom-built",
+      "Custom-built responsive front end",
       "Subtle motion and micro-interactions",
       "SEO foundation and analytics setup",
     ],
@@ -45,11 +60,11 @@ const tabs = [
     price: "$7,500+",
     description: "A complete visual identity system. Logo, type, color, and the rules that make the brand hold up everywhere you put it.",
     features: [
-      "Custom brand strategy & discovery",
-      "Premium logo design, marks & variations",
-      "Curated color systems & premium typography",
-      "Brand style guidelines & system application",
-      "Social media, business cards & collateral assets",
+      "Brand strategy and discovery",
+      "Logo, marks, and variations",
+      "Color system and typography",
+      "Brand guidelines and applications",
+      "Social, business card, and collateral templates",
     ],
   },
   {
@@ -58,41 +73,30 @@ const tabs = [
     title: "Marketing Funnel",
     timeline: "2–3 Weeks",
     price: "$7,500+",
-    description: "End-to-end acquisition systems. The page, the sequences, the CRM, and the analytics - wired together so traffic turns into booked calls without you touching it.",
+    description: "The landing page, the email and SMS follow-up, the CRM, and the tracking, connected so every new lead gets followed up automatically.",
     features: [
       "Landing page built for one conversion",
       "Email/SMS sequences and follow-up automation",
-      "Full CRM setup (Vizon OS integrated)",
+      "CRM setup in Vizon OS or GoHighLevel",
+      "GoHighLevel to Vizon OS migration",
+      "Vizon OS customized for your organization",
       "Conversion tracking and reporting",
       "Copy and conversion strategy",
-    ],
-  },
-  {
-    id: "saas",
-    label: "Web Apps",
-    title: "Web App",
-    timeline: "Custom",
-    price: "$15,000+",
-    description: "Full-stack product builds. From first wireframe to deployed platform - design, database, auth, and the user experience that holds it all together.",
-    features: [
-      "Product strategy and database architecture",
-      "High-fidelity SaaS design and screen mapping",
-      "Full-stack development (Next.js, modern frameworks)",
-      "Authentication, user management, dashboards",
-      "Iteration cycles and scaling support",
     ],
   },
 ];
 
 const capabilities = [
-  "Product Design",
   "Product Strategy",
+  "Product Design",
   "Design Systems",
-  "UI Design",
+  "Front-End Dev",
+  "Back-End Dev",
+  "AI Features",
+  "Cloud Infrastructure",
   "Web Apps",
-  "AI-Native Features",
-  "Brand",
   "Websites",
+  "Brand",
 ];
 
 type RetainerTier = {
@@ -108,7 +112,7 @@ function getRetainerTier(tasks: number): RetainerTier {
   if (tasks === 1) return {
     badge: "Standard",
     subtitle: "One active task at a time",
-    description: "A product partner embedded with your team. Product design, strategy, and shipping - plus brand and web when the product needs it.",
+    description: "Ongoing product work, one task at a time: features designed, built front end to back end, and shipped. Brand and web work too, when you need it.",
     price: "$6,299",
     suffix: "/ month",
     isCustom: false,
@@ -116,23 +120,26 @@ function getRetainerTier(tasks: number): RetainerTier {
   if (tasks === 2) return {
     badge: "Accelerated",
     subtitle: "Two active tasks in parallel",
-    description: "Multiple workstreams in parallel. Product, brand, and engineering moving at the same time without the agency overhead.",
+    description: "Two tasks moving at once, like a new feature and a redesign, or a back-end migration and the marketing site.",
     price: "$9,299",
     suffix: "/ month",
     isCustom: false,
   };
   return {
     badge: "Custom",
-    subtitle: "3+ active tasks - full capacity",
-    description: "Full product design and development bandwidth locked to you. Scope, pricing, and capacity set to your exact needs.",
+    subtitle: "3+ active tasks, full capacity",
+    description: "Closer to having a technical product lead on your team, covering design, front end, back end, and AI. We set the scope and price together.",
     price: "Let's talk",
     suffix: "",
     isCustom: true,
   };
 }
 
+const RETAINER_TAB = { id: "retainer", label: "Retainer" };
+const tabList = [RETAINER_TAB, ...tabs.map(({ id, label }) => ({ id, label }))];
+
 export default function PricingV2() {
-  const [activeTab, setActiveTab] = useState("website");
+  const [activeTab, setActiveTab] = useState(RETAINER_TAB.id);
   const [tasks, setTasks] = useState(1);
 
   const activeContent = tabs.find(t => t.id === activeTab) ?? tabs[0];
@@ -146,20 +153,22 @@ export default function PricingV2() {
 
         <div className={styles.pricingHeader}>
           <h2 className={styles.pricingTitle}>
-            <span className={styles.pricingTitleBold}>Transparent services.</span>
-            <span className={styles.pricingTitleAccent}>Zero surprises.</span>
+            <span className={styles.pricingTitleBold}>Pricing, up front.</span>
+            <span className={styles.pricingTitleAccent}>No surprises.</span>
           </h2>
           <p className={styles.pricingSubtitle}>
-            One-time scoped projects or a monthly retainer. Pick what fits - or start with a project and stay on.
+            One-time scoped projects or a monthly retainer. Pick what fits, or start with a project and stay on.
           </p>
         </div>
 
         {/* Tabs */}
         <div className={styles.tabsContainer}>
           <div className={styles.tabsList}>
-            {tabs.map(tab => (
+            {tabList.map(tab => (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={activeTab === tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`${styles.tabBtn} ${activeTab === tab.id ? styles.tabBtnActive : ""}`}
               >
@@ -171,7 +180,8 @@ export default function PricingV2() {
 
         <div className={styles.layoutSplit}>
 
-          {/* ONE-TIME PROJECT CARD */}
+          {activeTab !== RETAINER_TAB.id && (
+          /* ONE-TIME PROJECT CARD */
           <div className={styles.horizontalCard}>
             <div className={styles.cardLeftNotch} aria-hidden="true" />
             <div className={styles.leftPane}>
@@ -210,8 +220,10 @@ export default function PricingV2() {
               </div>
             </div>
           </div>
+          )}
 
-          {/* RETAINER CARD */}
+          {activeTab === RETAINER_TAB.id && (
+          /* RETAINER CARD */
           <div className={styles.horizontalCard}>
             <div className={styles.cardLeftNotch} aria-hidden="true" />
             <div className={styles.leftPane}>
@@ -258,7 +270,7 @@ export default function PricingV2() {
                 </li>
                 <li className={styles.feature}>
                   <span className={styles.featureIcon}><CheckIcon /></span>
-                  <span>Pause or cancel anytime, zero contracts</span>
+                  <span>Pause or cancel anytime, no long-term contract</span>
                 </li>
               </ul>
 
@@ -287,6 +299,7 @@ export default function PricingV2() {
               </div>
             </div>
           </div>
+          )}
 
         </div>
       </div>

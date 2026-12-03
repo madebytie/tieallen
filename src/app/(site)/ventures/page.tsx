@@ -10,6 +10,18 @@ export const metadata: Metadata = {
 
 const VENTURES = [
   {
+    label: "Scope Atlas",
+    headline: "Mission control for building with AI.",
+    image: "/projects/scope-atlas/marketing-hero.webp",
+    body: "Scope Atlas turns an idea or a GitHub repo into a plan of modules, tasks, and acceptance criteria. Coding agents read and update that plan over MCP, and cloud runs build tasks in a sandbox and open a pull request.",
+    primaryCTA: { label: "Visit Scope Atlas", href: "https://scopeatlas.app", external: true },
+    secondaryCTA: { label: "View Build Story", href: "/work/scope-atlas" },
+    info: [
+      { label: "Status", value: "Live" },
+      { label: "Platform", value: "Developer Tools / AI Agents" },
+    ],
+  },
+  {
     label: "Vizon OS",
     headline: "The Intelligent Workspace.",
     image: "/projects/vizon-os/tasks-kanban.png",

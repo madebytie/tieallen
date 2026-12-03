@@ -20,25 +20,25 @@ const SERVICES: Service[] = [
   {
     number: "01",
     label: "Product Design",
-    description: "0→1 product UX, interface systems, and the surfaces people actually use. Strategy through high-fidelity design, ready to ship.",
+    description: "UX and interface design for new products and the ones you already have: user flows, design systems, and high-fidelity screens that are ready to build.",
     href: "/services/product-design",
-    image: "/projects/scope-architect/command-center.png",
-    imageHref: "/work/scope-architect",
+    image: "/projects/scope-atlas/command-center.png",
+    imageHref: "/work/scope-atlas",
     imagePosition: "center center",
     imageScale: 1.05,
   },
   {
     number: "02",
     label: "Development",
-    description: "Production platforms and product engineering. SaaS, internal tools, and the systems that take a designed product live.",
+    description: "Front end and back end: web apps, SaaS platforms, ecommerce, databases and APIs, cloud infrastructure, and AI features, built and deployed to production.",
     href: "/services/development",
     image: "/assets/development.png",
-    imageHref: "/work/scope-architect",
+    imageHref: "/work/scope-atlas",
   },
   {
     number: "03",
     label: "Branding",
-    description: "High-impact brand identities built from the ground up. Logo, color, type, and visual systems designed for consistency and market authority.",
+    description: "Brand identities built from scratch or from what you already have: logo, color, type, and a visual system that holds up on every page and product.",
     href: "/services/branding",
     image: "/projects/permissionless/pv-bcard-mockup.png",
     imageHref: "/work/expose-hair",
@@ -46,7 +46,7 @@ const SERVICES: Service[] = [
   {
     number: "04",
     label: "CRM + Automation",
-    description: "Intelligent systems and smart funnels that drive revenue in the background. Automated follow-ups, lead nurturing, and pipelines designed to convert.",
+    description: "Funnels, CRM setup, and automated follow-up: lead capture, email and SMS sequences, and pipelines that keep working when you're busy.",
     href: "/services/crm-automation",
     image: "/assets/crm-v1.webp",
     imageScale: 1.15,
@@ -178,10 +178,11 @@ export default function HomeServices() {
         <div className={styles.servicesHeader}>
           <div className={styles.servicesHeaderLeft}>
             <span className={styles.servicesEyebrow}>Services</span>
-            <h2 className={styles.servicesTitle}>my expertise</h2>
+            <h2 className={styles.servicesTitle}>what I do</h2>
           </div>
           <p className={styles.servicesDesc}>
-            I bring visions to life for ambitious startups, enterprise teams and moonshots.
+            Strategy, design, and development for startups and established companies.
+            You work with me directly, start to finish.
           </p>
         </div>
 

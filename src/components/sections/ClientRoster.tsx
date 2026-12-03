@@ -18,7 +18,7 @@ const rosterData: Sector[] = [
     title: "City & Events",
     clients: [
       { name: "City of Alpharetta", details: "City Tech Center" },
-      { name: "Mayor of Alpharetta", details: "Mayor" },
+      { name: "Mayor of Alpharetta", details: "City leadership" },
       { name: "Taste of Alpharetta", details: "City festival" },
       { name: "Wire & Wood Festival", details: "Music festival" },
       { name: "Alpharetta Chamber of Commerce", details: "Chamber of commerce" },
@@ -28,23 +28,23 @@ const rosterData: Sector[] = [
     title: "Venture & Web3",
     clients: [
       { name: "Bitmain", details: "#1 Bitcoin Mining Hardware" },
-      { name: "Permissionless Ventures", details: "$100M VC Fund" },
+      { name: "Permissionless Ventures", details: "$50M VC Fund" },
       { name: "BCH Global Hackathon", details: "Global Crypto Hackathon" },
     ],
   },
   {
     title: "Specialized Industrial",
     clients: [
-      { name: "CI² Aviation", details: "150 private airports" },
+      { name: "CI² Aviation", details: "150+ airports" },
       { name: "IPG Medical", details: "$100M medical device provider" },
       { name: "Stanlok Precision MFG", details: "Lunar mission component manufacturing" },
     ],
   },
   {
-    title: "Tech & Ecommerce",
+    title: "Software & Ecommerce",
     clients: [
-      { name: "LoreTorch", details: "VTT + AI Game Master platform" },
-      { name: "PorchLyte", details: "Membership Platform" },
+      { name: "Subtle Energy Sciences", details: "Commerce & AI platform" },
+      { name: "PorchLyte", details: "AI course platform" },
       { name: "Jennings Brands", details: "Olympians & Gold Medalists" },
     ],
   },
@@ -109,15 +109,11 @@ export default function ClientRoster() {
       <div className={styles.rosterInner}>
         {/* Header */}
         <div className={styles.rosterHeader}>
-          <h2 className={styles.title}>
-            Trusted to deliver{" "}
-            <br className={styles.desktopBr} />
-            at the highest level
-          </h2>
+          <h2 className={styles.title}>Who I&apos;ve built for</h2>
 
           <div className={styles.statsStrip}>
             <div className={styles.statItem}>
-              <span className={styles.statValue}>179+</span>
+              <span className={styles.statValue}>184+</span>
               <span className={styles.statLabel}>projects delivered</span>
             </div>
             <div className={styles.statItem}>
@@ -125,8 +121,8 @@ export default function ClientRoster() {
               <span className={styles.statLabel}>industries served</span>
             </div>
             <div className={styles.statItem}>
-              <span className={styles.statValue}>18Y</span>
-              <span className={styles.statLabel}>years experience</span>
+              <span className={styles.statValue}>18</span>
+              <span className={styles.statLabel}>years of experience</span>
             </div>
           </div>
         </div>

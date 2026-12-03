@@ -21,7 +21,9 @@ the six priority items:
 
 ### Founder products
 
-- [ ] **Scope Architect** — `/work` page EXISTS but tells the pre-pivot story
+- [x] **Scope Architect** — DONE 2026-12-02 as **Scope Atlas** (renamed Nov 2026):
+      `/work/scope-atlas` rewritten, old URL 308-redirects, in ProjectsGrid +
+      FeaturedProjects. Original note: `/work` page EXISTS but tells the pre-pivot story
       (agency scoping → proposals). Worst offender: contradicts
       scopearchitect.com the moment someone clicks through.
       → Rewrite copy blocks from hire-portfolio.ts (mission control narrative,
@@ -57,10 +59,12 @@ the six priority items:
 
 ## P1 — Homepage (most of the perceived pivot)
 
-- [ ] Hero: from web-design/branding framing → "I design, build, and ship
+- [x] Hero — DONE 2026-12-02: "I design and build brands, websites, and
+      software, front end to back end." Original note: from web-design/branding framing → "I design, build, and ship
       complete products — strategy through production, AI-native by default"
       (draft copy TBD, react-to-render)
-- [ ] Featured work: lead with the four founder products
+- [ ] Featured work: lead with the four founder products (2026-12-02: now
+      leads with Subtle Energy + Scope Atlas; Vizon/Capsole/LoreTorch still to add)
 - [ ] Keep: ClientRoster (trust layer), design system, overall structure
 
 ## P1 — Pricing / retainer card
@@ -69,7 +73,10 @@ Spec already locked in hire-review-upgrades.md §5:
 
 - [ ] "Monthly Retainer" → **Product Partner** framing
 - [ ] "Active tasks" counter → workstreams / engagement scope
-- [ ] Chips: Logo/Funnels/Brand Assets → Product Strategy · 0→1 Product Design
+- [ ] Chips (2026-12-02: updated to Product Strategy · Product Design · Design
+      Systems · Front-End Dev · Back-End Dev · AI Features · Cloud Infrastructure ·
+      Web Apps · Websites · Brand; rest of this section still open):
+      Logo/Funnels/Brand Assets → Product Strategy · 0→1 Product Design
       · Design Systems · AI-Native Features · Brand · Production Shipping
 - [ ] "Updates every 48 hours" → weekly ship cadence / embedded Slack
 - [ ] Keep "pause or cancel anytime"
@@ -88,11 +95,13 @@ Spec already locked in hire-review-upgrades.md §5:
 
 ## P3 — Supporting pages
 
-- [ ] /work metadata + ClientRoster heading copy (currently "custom web
+- [x] DONE 2026-12-02 ("Who I've built for" + new /work description).
+      /work metadata + ClientRoster heading copy (was "custom web
       platforms… premium websites")
 - [ ] /about — emphasis pass toward builder/product-partner story
 - [ ] /start + /get-started funnel copy — qualify for product engagements
-- [ ] Root layout metadata/OG description ("premium digital products" is close;
+- [x] DONE 2026-12-02 (front end to back end + 18-year client range).
+      Root layout metadata/OG description ("premium digital products" is close;
       sharpen to the product-partner language once homepage lands)
 
 ---
