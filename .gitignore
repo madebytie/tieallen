@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# source files for videos streamed from Mux (see src/data/mux-videos.ts);
+# too large for GitHub, which rejects files over 100 MB
+/public/projects/porchlyte-success-path/success-path.mov
+/public/projects/subtle-energy/intentino-session.mov
+/public/projects/subtle-energy/ses-quiz-video.mov
