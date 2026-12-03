@@ -691,3 +691,22 @@ pipeline, sequencing). Cross-refs `docs/case-studies/` status matrix.
   any copy edit rebuild with `node docs/Hire/generate-resume-pdf.mjs minimal` and
   confirm the PDF is still two pages. Copy edits to the technical résumé now need
   making in three HTML files.
+- **Dec 3, 2026: technical résumés restructured (all three variants, for the
+  Neothink email).** Per Tie, after triaging another AI's suggestions:
+  Subtle Energy moved under made by tie as client work ("a client, not a job")
+  next to PorchLyte (newly added), then "My own SaaS platforms" (Scope Atlas +
+  Vizon OS, Capsole, LoreTorch). Header is capability labels (Brand & Product
+  Design / Front-End & Back-End Engineering / AI Systems / Cloud Infrastructure);
+  then (same day, per Tie) no stats row at all, no LinkedIn, no location (he
+  has left Boise; remote roles), the old studio renamed "Capsole Agency", and
+  the tagline replaced by a plain skills line ("18 years of brand design,
+  product design, front-end and back-end development, custom AI systems and
+  features, and systems architecture"); summary
+  follows the brand → web → back end → whole products arc with no AI-agents
+  line; "+ more" ends every stack/tool line (Tie: the lists aren't exhaustive);
+  no "formerly Scope Architect" anywhere; IPG title fixed to "Web Designer &
+  Developer". Minimal drops Strengths and Target roles; designed drops Target
+  roles and moves Selected clients into the page 2 sidebar; plain keeps both.
+  Rejected: swapping history titles for capability labels (Tie: labels are for
+  the header only).
+

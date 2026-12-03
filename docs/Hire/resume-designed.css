@@ -487,3 +487,12 @@ a { color: inherit; text-decoration: none; }
 .clients dd { text-wrap: pretty; }
 
 .nowrap { white-space: nowrap; }
+
+/* made by tie groups client work and my own products */
+.group { margin-top: 13pt; }
+.group.first { margin-top: 6pt; }
+.group + .product { margin-top: 6pt; }
+
+/* Page 2's sidebar holds Tools and Selected clients, so it runs a little tighter */
+.sheet + .sheet .side-block { margin-top: 18pt; }
+.sheet + .sheet .tools { gap: 5.5pt; }

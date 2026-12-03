@@ -307,3 +307,20 @@ li strong, .entry-desc strong { color: var(--ink); font-weight: 600; }
 /* ---- Grouped tools (technical version) ---- */
 .tools p + p { margin-top: 1.5pt; }
 .tools strong { color: var(--ink); font-weight: 600; }
+
+/* made by tie (technical version) holds client work and my own products, so
+   it may break across pages between projects, but never inside one */
+.entry.studio { page-break-inside: auto; }
+.product { page-break-inside: avoid; }
+
+.group-label {
+  margin-top: 9pt;
+  font-size: 7.4pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  page-break-after: avoid;
+}
+
+.group-label + .product { margin-top: 4pt; }
