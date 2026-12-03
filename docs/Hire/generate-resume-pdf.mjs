@@ -1,6 +1,8 @@
 // Renders the resume variants to PDFs (plus PNG proofs for visual review).
 // Re-run after editing resume.html, resume-leadership.html, resume-technical.html,
-// or resume.css (and resume-technical-designed.html / resume-designed.css):
+// or resume.css (and the designed copies of the technical variant:
+// resume-technical-designed.html / resume-designed.css,
+// resume-technical-minimal.html / resume-minimal.css):
 //   node docs/Hire/generate-resume-pdf.mjs            # every variant
 //   node docs/Hire/generate-resume-pdf.mjs designed   # only variants whose html matches
 import { chromium } from "playwright";
@@ -35,6 +37,13 @@ const jobs = [
     html: "resume-technical-designed.html",
     pdf: path.join(root, "public/tie-love-resume-technical-designed.pdf"),
     png: path.join(here, "resume-technical-designed-proof.png"),
+  },
+  {
+    // Minimal version of the technical variant: same copy in one stacked column
+    // with open spacing, flowing across two pages (@page margins in the CSS).
+    html: "resume-technical-minimal.html",
+    pdf: path.join(root, "public/tie-love-resume-technical-minimal.pdf"),
+    png: path.join(here, "resume-technical-minimal-proof.png"),
   },
 ];
 

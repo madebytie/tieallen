@@ -1,7 +1,8 @@
 /* Minimal résumé (resume-technical-minimal.html): one stacked column, lots of
    white space, no sidebar. Built for people, not ATS parsers. Content flows
-   across Letter pages; entries never split across a page break.
-   Build: node docs/Hire/generate-resume-pdf.mjs minimal */
+   across two Letter pages; entries never split across a page break.
+   Build: node docs/Hire/generate-resume-pdf.mjs minimal
+   It has to stay at two pages: after a copy edit, check the PDF's page count. */
 
 @font-face { font-family: 'Figtree'; font-weight: 500; src: url('fonts/Figtree-500.woff2') format('woff2'); }
 @font-face { font-family: 'Figtree'; font-weight: 600; src: url('fonts/Figtree-600.woff2') format('woff2'); }
@@ -18,14 +19,15 @@
   --coral: #ff6b6b;
 }
 
+/* Page margins; the screen view below mirrors them */
 @page {
   size: Letter;
-  margin: 0.72in 0.85in 0.75in;
+  margin: 0.62in 0.8in 0.64in;
 
   @bottom-right {
     content: counter(page) " / " counter(pages);
     font-family: 'Figtree', sans-serif;
-    font-size: 6.8pt;
+    font-size: 6.6pt;
     font-weight: 600;
     letter-spacing: 0.14em;
     color: #a9abb5;
@@ -35,12 +37,17 @@
   @bottom-left {
     content: "Tie Love · tie@madebytie.com";
     font-family: 'Figtree', sans-serif;
-    font-size: 6.8pt;
+    font-size: 6.6pt;
     font-weight: 500;
     letter-spacing: 0.04em;
     color: #a9abb5;
     vertical-align: middle;
   }
+}
+
+/* The header already carries name and email on page 1 */
+@page :first {
+  @bottom-left { content: none; }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -52,8 +59,8 @@ html {
 
 body {
   font-family: 'Outfit', sans-serif;
-  font-size: 9.3pt;
-  line-height: 1.55;
+  font-size: 9.1pt;
+  line-height: 1.48;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   /* Kerned text splits into separate runs in Chrome's PDF ("T echnical" when
@@ -65,13 +72,12 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
-/* On screen, show it as a page */
 @media screen {
   body { background: #ececef; padding: 0.4in 0; }
   .doc {
     width: 8.5in;
     margin: 0 auto;
-    padding: 0.72in 0.85in 0.75in;
+    padding: 0.62in 0.8in 0.64in;
     background: #fff;
     box-shadow: 0 14px 44px rgba(11, 12, 26, 0.1);
   }
@@ -90,12 +96,12 @@ a { color: inherit; text-decoration: none; }
 .name .dot { color: var(--coral); }
 
 .headline {
-  margin-top: 9pt;
-  font-size: 10.6pt;
+  margin-top: 7pt;
+  font-size: 10.4pt;
   color: var(--text);
 }
 
-.headline .sep {
+.sep {
   margin: 0 6pt;
   color: var(--faint);
 }
@@ -103,9 +109,9 @@ a { color: inherit; text-decoration: none; }
 .contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 4pt 20pt;
-  margin-top: 16pt;
-  font-size: 8.6pt;
+  gap: 3pt 18pt;
+  margin-top: 10pt;
+  font-size: 8.5pt;
   color: var(--muted);
 }
 
@@ -119,8 +125,8 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20pt;
-  margin-top: 30pt;
-  padding-top: 18pt;
+  margin-top: 18pt;
+  padding-top: 12pt;
   border-top: 0.75pt solid var(--rule);
 }
 
@@ -139,43 +145,47 @@ a { color: inherit; text-decoration: none; }
 .stat-label {
   display: block;
   margin-top: 5pt;
-  font-size: 8.2pt;
+  font-size: 8.1pt;
   color: var(--muted);
 }
 
 /* ---- Intro ---- */
-.intro { margin-top: 30pt; }
+.intro { margin-top: 18pt; }
 
 .lead {
   max-width: 5.6in;
   font-family: 'Figtree', sans-serif;
   font-size: 13.5pt;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.27;
   letter-spacing: -0.012em;
   color: var(--ink);
   text-wrap: balance;
 }
 
 .summary {
-  margin-top: 10pt;
-  font-size: 9.5pt;
-  line-height: 1.62;
+  margin-top: 9pt;
+  font-size: 9.3pt;
+  line-height: 1.52;
   text-wrap: pretty;
 }
 
 /* ---- Sections ---- */
 .section {
-  margin-top: 30pt;
-  padding-top: 16pt;
+  margin-top: 18pt;
+  padding-top: 11pt;
   border-top: 0.75pt solid var(--rule);
 }
 
+/* Page 2's reference sections get a little more air than page 1 can spare */
+.section + .section { margin-top: 24pt; }
+
 .label {
-  margin-bottom: 15pt;
+  margin-bottom: 10pt;
   font-family: 'Figtree', sans-serif;
-  font-size: 6.9pt;
+  font-size: 6.8pt;
   font-weight: 600;
+  line-height: 1.5;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -185,14 +195,16 @@ a { color: inherit; text-decoration: none; }
 /* ---- Entries ---- */
 .entry { break-inside: avoid; }
 
-.entry + .entry { margin-top: 20pt; }
+.entry + .entry { margin-top: 13pt; }
 
+/* Company, role, and dates share one line */
 .entry-head {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 16pt;
+  gap: 9pt;
 }
+
+.entry-head .dates { margin-left: auto; padding-left: 12pt; }
 
 .org {
   font-family: 'Figtree', sans-serif;
@@ -201,42 +213,42 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .org .aside {
-  margin-left: 5pt;
+  margin-left: 4pt;
   font-family: 'Outfit', sans-serif;
-  font-size: 8.8pt;
+  font-size: 8.6pt;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--muted);
 }
 
 .dates {
-  font-size: 8.4pt;
+  font-size: 8.3pt;
   white-space: nowrap;
   color: var(--muted);
 }
 
 .role {
-  margin-top: 1pt;
   font-weight: 500;
   color: var(--ink);
 }
 
-.role .where {
+.where {
   font-weight: 400;
   color: var(--muted);
 }
 
 .desc {
-  margin-top: 5pt;
+  margin-top: 3pt;
   text-wrap: pretty;
 }
 
 .bullets {
   list-style: none;
-  margin-top: 7pt;
+  margin-top: 6pt;
 }
 
 .bullets li {
@@ -245,29 +257,29 @@ a { color: inherit; text-decoration: none; }
   text-wrap: pretty;
 }
 
-.bullets li + li { margin-top: 4pt; }
+.bullets li + li { margin-top: 3pt; }
 
 .bullets li::before {
   content: "";
   position: absolute;
-  top: 0.78em;
+  top: 0.76em;
   left: 0;
   width: 5pt;
   border-top: 0.9pt solid var(--faint);
 }
 
 .stack {
-  margin-top: 8pt;
-  font-size: 8.2pt;
+  margin-top: 7pt;
+  font-size: 8.1pt;
   line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
 }
 
 .kicker {
-  margin-right: 6pt;
+  margin-right: 7pt;
   font-family: 'Figtree', sans-serif;
-  font-size: 6.6pt;
+  font-size: 6.5pt;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -276,7 +288,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Featured product: a thin rule on the left, no box */
 .product {
-  margin-top: 12pt;
+  margin-top: 11pt;
   padding-left: 13pt;
   border-left: 0.9pt solid var(--rule);
 }
@@ -295,14 +307,14 @@ a { color: inherit; text-decoration: none; }
 }
 
 .product-note {
-  font-size: 8.2pt;
+  font-size: 8.1pt;
   color: var(--muted);
 }
 
 .product-note .live { color: var(--coral); font-weight: 500; }
 
 .product-desc {
-  margin-top: 3pt;
+  margin-top: 2pt;
   text-wrap: pretty;
 }
 
@@ -311,7 +323,7 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: auto auto auto 1fr;
   align-items: baseline;
   gap: 22pt;
-  margin-top: 12pt;
+  margin-top: 11pt;
 }
 
 .also .kicker { margin-right: 0; }
@@ -319,29 +331,29 @@ a { color: inherit; text-decoration: none; }
 .also b {
   display: block;
   font-family: 'Figtree', sans-serif;
-  font-size: 9.2pt;
+  font-size: 9.1pt;
   font-weight: 600;
   color: var(--ink);
 }
 
-.also span {
+.also div span {
   display: block;
-  font-size: 8.4pt;
+  font-size: 8.3pt;
   color: var(--muted);
 }
 
 /* Two roles at one company */
 .roles { margin-top: 3pt; }
 
-.roles > div + div { margin-top: 8pt; }
+.roles > div + div { margin-top: 7pt; }
 
-.roles p { margin-top: 2pt; text-wrap: pretty; }
+.roles .role + p { margin-top: 1pt; text-wrap: pretty; }
 
 /* ---- Two-column lists: clients, tools ---- */
 .pairs {
   display: grid;
-  grid-template-columns: 1.35in 1fr;
-  gap: 8pt 18pt;
+  grid-template-columns: 1.25in 1fr;
+  gap: 4.5pt 18pt;
 }
 
 .pairs dt {
@@ -352,18 +364,16 @@ a { color: inherit; text-decoration: none; }
 .pairs dd { text-wrap: pretty; }
 
 .strengths {
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6pt 18pt;
+  gap: 5pt 18pt;
   font-weight: 500;
   color: var(--ink);
 }
 
-.inline-list .sep {
-  margin: 0 7pt;
-  color: var(--faint);
-}
+.inline-list { font-weight: 500; color: var(--ink); }
 
-.inline-list { color: var(--ink); font-weight: 500; }
+.inline-list .sep { margin: 0 5pt; }
 
 .nowrap { white-space: nowrap; }

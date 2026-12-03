@@ -678,3 +678,16 @@ pipeline, sequencing). Cross-refs `docs/case-studies/` status matrix.
   fonts. Kerning is on only for large display text, so copied body text stays whole.
   Build just this one with `node docs/Hire/generate-resume-pdf.mjs designed`. Copy
   edits to the technical résumé now need making in both HTML files.
+- **Dec 3, 2026: minimal stacked version of the technical résumé** (Tie didn't like
+  the sidebar version; keep it, but add one that's "stacked not a sidebar layout ...
+  clean, open space, modern clean minimal"). `resume-technical-minimal.html` +
+  `resume-minimal.css` → `public/tie-love-resume-technical-minimal.pdf`. One column
+  that flows across two Letter pages: name, headline, and contact row; a hairline and
+  the three numbers; the lead line and summary; then hairline-topped sections
+  (experience, clients, strengths, tools, target roles). Company, role, and dates
+  share one line per entry, so it fits two pages without losing the white space.
+  Footer (name, email, page count) comes from `@page` margin boxes; page 1 shows only
+  the page number. It fits with only a few points to spare on each page, so after
+  any copy edit rebuild with `node docs/Hire/generate-resume-pdf.mjs minimal` and
+  confirm the PDF is still two pages. Copy edits to the technical résumé now need
+  making in three HTML files.
