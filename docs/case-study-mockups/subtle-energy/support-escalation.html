@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Support chat escalated to a ticket (mockup)</title>
+<link rel="stylesheet" href="mockups.css" />
+</head>
+<body>
+<!-- → /public/projects/subtle-energy/support-escalation.webp
+     The chat right after the member sent it to support: the assistant can't
+     decide a refund, so the conversation became ticket #1042 with the chat
+     attached. The panel is drawn edge to edge; the page's media frame adds
+     the border and corners. Sample data. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+
+<div class="shot panel flat">
+  <div class="panel-head">
+    <div class="brand">
+      <span class="brand-icon"><svg class="i"><use href="#sparkles" /></svg></span>
+      <div>
+        <p class="title">Support</p>
+        <p class="subtitle">AI assistant · replies instantly</p>
+      </div>
+    </div>
+    <span class="close"><svg class="i"><use href="#x" /></svg></span>
+  </div>
+
+  <div class="messages scrolled">
+    <div class="msg">
+      <div class="row user">
+        <span class="avatar user"><svg class="i"><use href="#user" /></svg></span>
+        <div class="bubble user">I was charged twice for Earth Pulse.</div>
+      </div>
+    </div>
+
+    <div class="msg">
+      <div class="row">
+        <span class="avatar ai"><svg class="i"><use href="#sparkles" /></svg></span>
+        <div class="bubble ai">
+          <p>I see both payments below. I can't decide refunds myself, so I'm getting a teammate on this.</p>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="order">
+            <div class="split">
+              <span class="xs muted">Dec 2, 2026</span>
+              <span class="inline"><span class="medium">$97.00</span><span class="badge paid">paid</span></span>
+            </div>
+            <div class="split" style="padding-left: 4px;"><span class="xs muted">Earth Pulse</span><span class="link">Download</span></div>
+          </div>
+          <div class="order">
+            <div class="split">
+              <span class="xs muted">Dec 2, 2026</span>
+              <span class="inline"><span class="medium">$97.00</span><span class="badge paid">paid</span></span>
+            </div>
+            <div class="split" style="padding-left: 4px;"><span class="xs muted">Earth Pulse</span><span class="link">Download</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="created" role="status">
+      <p class="created-title"><svg class="i"><use href="#circle-check" /></svg>Ticket #1042 created</p>
+      <p class="note">Our team will follow up by email. We've attached this conversation so you don't have to repeat yourself.</p>
+      <span class="btn block">View your ticket</span>
+    </div>
+  </div>
+
+  <div class="composer">
+    <div class="input">Ask a question…</div>
+    <span class="send"><svg class="i"><use href="#send" /></svg></span>
+  </div>
+</div>
+</body>
+</html>

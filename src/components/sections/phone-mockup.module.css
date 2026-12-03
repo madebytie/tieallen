@@ -1,0 +1,75 @@
+.figure {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Matches the SVG's 312 × 632 viewBox */
+.device {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 312 / 632;
+  filter: drop-shadow(0 30px 40px rgba(6, 7, 30, 0.22));
+}
+
+/* The screen opening: x 16–296, y 16–616, corner radius 40 */
+.screen {
+  position: absolute;
+  left: calc(16 / 312 * 100%);
+  top: calc(16 / 632 * 100%);
+  width: calc(280 / 312 * 100%);
+  height: calc(600 / 632 * 100%);
+  overflow: hidden;
+  border-radius: calc(40 / 280 * 100%) / calc(40 / 600 * 100%);
+  background: #f4f4f5;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Dev placeholder */
+.empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: repeating-linear-gradient(-45deg, rgba(6, 7, 30, 0.03) 0 12px, rgba(6, 7, 30, 0.06) 12px 24px);
+}
+
+.empty span {
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+}
+
+.empty code {
+  font-size: 0.7rem;
+  word-break: break-all;
+  color: var(--text-primary);
+}
+
+.empty small {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}

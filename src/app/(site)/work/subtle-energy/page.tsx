@@ -10,6 +10,7 @@ import CaseStudyStatsCard from "@/components/sections/CaseStudyStatsCard";
 import CaseStudyFlow from "@/components/sections/CaseStudyFlow";
 import CaseStudyFunnel from "@/components/sections/CaseStudyFunnel";
 import CallToAction from "@/components/sections/CallToAction";
+import PhoneMockup from "@/components/sections/PhoneMockup";
 import { mediaExists, type MediaSpec } from "@/components/sections/CaseStudyMedia";
 
 export const metadata: Metadata = {
@@ -242,7 +243,15 @@ export default function SubtleEnergyCaseStudy() {
         heading="Native where it matters, the web everywhere else"
         body="Native code handles what a web page can't do well: audio that keeps playing with the screen locked, with lock-screen and headphone controls, a sleep timer, and A-B looping; saving files to Photos; and push notifications, sent automatically or by the team from the admin."
         body2="Purchases stay on the website, so there's no app store cut, and the website decides what the app may show about buying in each country, so store rule changes don't need an app update. The apps are in testing ahead of their store release."
+        aside={
+          <PhoneMockup
+            src={shot("app-screen", { alt: "" }).src}
+            alt="The Subtle Energy app on iPhone"
+            hint="One phone screenshot of the app"
+          />
+        }
       />
+      {/* App store screenshots go here later (Tie, Dec 3 2026).
       <CaseStudyGallery
         panel
         columns={3}
@@ -253,6 +262,7 @@ export default function SubtleEnergyCaseStudy() {
           shot("app-course", { alt: "Subtle Energy app: course or community", frame: "phone", hint: "Phone: course or community" }),
         ]}
       />
+      */}
 
       {/* 05 — Lead generation */}
       <CaseStudyChapter
@@ -307,6 +317,8 @@ export default function SubtleEnergyCaseStudy() {
           { title: "Buys the course", detail: "Purchase tags from the Stripe webhook take them out of the sequence", tone: "exit" },
         ]}
       />
+      {/* Masterclass section hidden for now (Tie, Dec 3 2026). Restore by
+          uncommenting; it still needs a masterclass screenshot.
       <CaseStudyFeature
         eyebrow="Masterclass launches"
         heading="Masterclasses that feed each course launch"
@@ -318,6 +330,7 @@ export default function SubtleEnergyCaseStudy() {
         })}
         mediaPosition="left"
       />
+      */}
 
       {/* 06 — Support */}
       <CaseStudyChapter
@@ -331,22 +344,31 @@ export default function SubtleEnergyCaseStudy() {
         heading="Answers from the customer's own orders and downloads"
         body="The assistant runs on Claude and answers from the customer's own orders, downloads, and subscriptions through permission-scoped tools, backed by a knowledge base tuned against real customer wording."
         body2="Answers come back as cards with the next step built in: a download link, the full library, the billing portal. Suggested prompts cover the most common problems, and the team's own view of the chat adds sales summaries, customer lookup, and recent errors."
+        // The three support images are coded mockups with sample data, built
+        // from the real components: docs/case-study-mockups/subtle-energy/.
         media={shot("support-chat", {
-          alt: "AI support chat answering with order and download cards",
-          hint: "The support chat answering with an order or download card",
+          alt: "Two support chats. A member says their download isn't working; the assistant explains right-click and Save Link As, then lists the downloads on their account with Open buttons and View full library. Beside it, the team's admin assistant looks up a customer by email and shows their purchases and recent orders.",
         })}
       />
       <CaseStudyFeature
+        stacked
         eyebrow="Tickets"
         heading="From chat to ticket without repeating anything"
         body="When a question needs a person, the chat opens a ticket with the whole conversation attached. Customers follow it in their own portal, and the team works from a queue with priorities and response-time tracking."
         body2="Internal notes are kept from customers by database security rules, not just by the interface, and the team keeps the knowledge base the assistant searches up to date."
-        mediaPosition="left"
-        media={shot("support-tickets", {
-          alt: "Support ticket queue in the admin",
-          frame: "browser",
-          hint: "The admin ticket queue or a ticket with the chat attached (test data only)",
-        })}
+      />
+      <CaseStudyGallery
+        layout="row"
+        items={[
+          shot("support-escalation", {
+            alt: "The chat after a member reports a double charge: the assistant shows both payments, says it can't decide refunds itself, and confirms ticket #1042 was created with the conversation attached",
+            aspectRatio: "368/544",
+          }),
+          shot("support-tickets", {
+            alt: "Ticket #1042 in the admin: the chat transcript, the member's message, an internal note marked not visible to the customer, and the reply, with status, priority, category, source, and first-response time",
+            aspectRatio: "1000/781",
+          }),
+        ]}
       />
 
       <CaseStudyDeliverables

@@ -1,0 +1,478 @@
+/* Mockups of Subtle Energy's AI support chat and ticket admin, for the
+   /work/subtle-energy case study. They copy the real components in the
+   subtle-energy repo (apps/web/components/support-chat.tsx,
+   support-chat-cards.tsx, app/admin/support/[id]/page.tsx): Geist, the shadcn
+   neutral tokens, the teal-700 brand primary, and the zinc admin palette.
+   All names, orders, and dates are sample data.
+
+   Render to /public/projects/subtle-energy/*.webp:
+     node docs/case-study-mockups/render.mjs */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+:root {
+  /* packages/tokens/src/colors.css (light) */
+  --fg: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-fg: oklch(0.556 0 0);
+  --border: oklch(0.922 0 0);
+  --primary: oklch(0.511 0.096 186.391);
+  --primary-fg: oklch(0.985 0 0);
+  --primary-10: oklch(0.511 0.096 186.391 / 0.1);
+
+  /* Tailwind 4 palette */
+  --zinc-50: oklch(0.985 0 0);
+  --zinc-100: oklch(0.967 0.001 286.375);
+  --zinc-200: oklch(0.92 0.004 286.32);
+  --zinc-300: oklch(0.871 0.006 286.286);
+  --zinc-500: oklch(0.552 0.016 285.938);
+  --zinc-600: oklch(0.442 0.017 285.786);
+  --zinc-700: oklch(0.37 0.013 285.805);
+  --zinc-800: oklch(0.274 0.006 286.033);
+  --zinc-900: oklch(0.21 0.006 285.885);
+  --zinc-950: oklch(0.141 0.005 285.823);
+  --emerald-50: oklch(0.979 0.021 166.113);
+  --emerald-600: oklch(0.596 0.145 163.225);
+  --emerald-800: oklch(0.432 0.095 166.913);
+  --amber-50: oklch(0.987 0.022 95.277);
+  --amber-300: oklch(0.879 0.169 91.605);
+  --orange-50: oklch(0.98 0.016 73.684);
+  --orange-800: oklch(0.47 0.157 37.304);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: "Geist", system-ui, sans-serif;
+  color: var(--fg);
+  background: #fff;
+}
+
+/* Lucide icons: 24px grid, 2px stroke */
+.i {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The element the renderer screenshots */
+.shot { position: relative; overflow: hidden; }
+
+/* ============ Support chat (support-chat.tsx) ============ */
+
+/* Two floating panels on a soft backdrop */
+.scene {
+  width: 840px;
+  height: 648px;
+  background:
+    radial-gradient(70% 60% at 12% 0%, oklch(0.955 0.03 186 / 0.9), transparent 70%),
+    radial-gradient(60% 55% at 100% 100%, oklch(0.95 0.025 186 / 0.75), transparent 70%),
+    oklch(0.968 0.004 186);
+}
+
+.scene .panel { position: absolute; }
+
+/* w-[23rem] h-[34rem] rounded-xl border bg-popover shadow-xl */
+.panel {
+  width: 368px;
+  height: 544px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 11.2px;
+  background: #fff;
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1),
+    0 40px 80px -30px rgb(10 50 48 / 0.16);
+}
+
+/* The panel on its own: the page's media frame supplies border and corners */
+.panel.flat {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-10);
+  color: var(--primary);
+}
+
+.title { font-size: 14px; line-height: 20px; font-weight: 500; }
+
+.subtitle { font-size: 12px; line-height: 16px; color: var(--muted-fg); }
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6.4px;
+}
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 16px;
+  overflow: hidden;
+}
+
+/* A conversation longer than the panel shows its newest messages, as the
+   real panel scrolls to the bottom */
+.messages.scrolled { justify-content: flex-end; }
+
+.msg { display: flex; flex-direction: column; gap: 6px; }
+
+.row { display: flex; gap: 8px; }
+
+.row.user { flex-direction: row-reverse; }
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.avatar .i { width: 14px; height: 14px; }
+
+.avatar.user { background: var(--primary); color: var(--primary-fg); }
+
+.avatar.ai { background: var(--muted); color: var(--muted-fg); }
+
+.bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bubble.user { background: var(--primary); color: var(--primary-fg); }
+
+.bubble.ai { background: var(--muted); }
+
+.bubble p + p { margin-top: 8px; }
+
+.bubble strong { font-weight: 600; }
+
+/* Tool-result cards (support-chat-cards.tsx) */
+.cards { padding-left: 32px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.min0 { min-width: 0; }
+
+.item-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.xs { font-size: 12px; line-height: 16px; }
+
+.muted { color: var(--muted-fg); }
+
+.medium { font-weight: 500; }
+
+.nowrap { white-space: nowrap; }
+
+.link { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--primary); }
+
+/* Button size sm, variant outline */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 10px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 6.4px;
+  background: #fff;
+  font-size: 12.8px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.btn.block { width: 100%; }
+
+.badge {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge.paid,
+.badge.active { background: var(--emerald-50); color: var(--emerald-800); }
+
+.order { display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+.order:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.split { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.inline { display: flex; align-items: center; gap: 6px; }
+
+.rule-top { padding-top: 8px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+
+/* Ticket created (role="status") */
+.created {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.created-title { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+
+.created-title .i { color: var(--emerald-600); }
+
+.created p.note { margin-top: 4px; font-size: 12px; line-height: 1.625; color: var(--muted-fg); }
+
+.created .btn { margin-top: 8px; }
+
+.escalate { padding: 8px 12px 0; border-top: 1px solid var(--border); }
+
+.escalate span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-fg);
+}
+
+.escalate .i { width: 14px; height: 14px; }
+
+.composer { display: flex; align-items: center; gap: 8px; padding: 12px; }
+
+.input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--muted-fg);
+}
+
+/* Send is disabled until something is typed */
+.send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  opacity: 0.5;
+}
+
+/* ============ Ticket admin (app/admin/support/[id]/page.tsx) ============ */
+
+.admin {
+  width: 1000px;
+  padding: 32px 32px 34px;
+  background: var(--zinc-50);
+  color: var(--zinc-900);
+}
+
+.ph { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+
+.back { display: inline-block; margin-bottom: 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--zinc-500); }
+
+.ph-title { display: flex; align-items: center; gap: 12px; }
+
+.ph-title h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.025em; color: var(--zinc-950); }
+
+.ph-desc { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--zinc-500); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--zinc-300);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--zinc-700);
+  white-space: nowrap;
+}
+
+.btn-dark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--zinc-900);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.st {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.st.resolved { background: var(--emerald-50); color: var(--emerald-800); }
+
+.pri {
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.pri.high { background: var(--orange-50); color: var(--orange-800); }
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.aside { display: flex; flex-direction: column; gap: 24px; }
+
+.acard {
+  overflow: hidden;
+  border: 1px solid var(--zinc-200);
+  border-radius: 11.2px;
+  background: #fff;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.acard-head { padding: 14px 20px; border-bottom: 1px solid var(--zinc-200); }
+
+.acard-head h2 { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--zinc-900); }
+
+.acard-body { padding: 20px; }
+
+.thread { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+
+.tmsg { padding: 16px; border: 1px solid var(--zinc-200); border-radius: 8px; background: #fff; }
+
+.tmsg.system { border-style: dashed; border-color: var(--zinc-300); background: var(--zinc-50); }
+
+.tmsg.customer { background: var(--zinc-50); }
+
+.tmsg.internal { border-color: var(--amber-300); background: var(--amber-50); }
+
+.tmsg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+
+.tmsg-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--zinc-500);
+}
+
+.tmsg time { font-size: 12px; line-height: 16px; color: var(--zinc-500); white-space: nowrap; }
+
+.tmsg-body { margin-top: 8px; font-size: 14px; line-height: 1.625; color: var(--zinc-800); }
+
+.tmsg-body p + p { margin-top: 6px; }
+
+.tmsg-body em { color: var(--zinc-500); }
+
+.tmsg-body b { font-weight: 600; color: var(--zinc-900); }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+
+.field + .field { margin-top: 12px; }
+
+.field-label { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--zinc-500); }
+
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--zinc-300);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  color: var(--zinc-900);
+}
+
+.select .i { width: 14px; height: 14px; color: var(--zinc-500); }
+
+.acard .btn-dark { margin-top: 12px; }
+
+.details { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px; }
+
+.details dt { font-size: 12px; line-height: 16px; color: var(--zinc-500); }
+
+.details dd { color: var(--zinc-900); }

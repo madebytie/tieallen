@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Support ticket in the admin (mockup)</title>
+<link rel="stylesheet" href="mockups.css" />
+</head>
+<body>
+<!-- → /public/projects/subtle-energy/support-tickets.webp
+     Ticket #1042 in the admin: the chat transcript attached by the escalation,
+     the member's message, an internal note the member can't see, and the
+     reply. Status, priority, and first-response time on the right. The real
+     page continues below with the reply and note forms. Sample data. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<div class="shot admin">
+  <header class="ph">
+    <div>
+      <span class="back">← Support queue</span>
+      <div class="ph-title">
+        <h1>Double charge on Dec 2, please refund one</h1>
+        <span class="st resolved">resolved</span>
+      </div>
+      <p class="ph-desc">#1042 · maya.r@example.com · opened Dec 3, 2026, 9:14 AM</p>
+    </div>
+    <span class="btn-ghost">Find customer</span>
+  </header>
+
+  <div class="ticket-grid">
+    <section class="acard">
+      <div class="acard-head"><h2>Conversation</h2></div>
+      <div class="acard-body">
+        <ol class="thread">
+          <li class="tmsg system">
+            <div class="tmsg-head"><p class="tmsg-label">Chat transcript</p><time>Dec 3, 2026, 9:14 AM</time></div>
+            <div class="tmsg-body">
+              <p><em>Transcript of the chat before this was escalated:</em></p>
+              <p><b>Customer:</b> I was charged twice for Earth Pulse.</p>
+              <p><b>Assistant:</b> I see both payments below. I can't decide refunds myself, so I'm getting a teammate on this.</p>
+            </div>
+          </li>
+          <li class="tmsg customer">
+            <div class="tmsg-head"><p class="tmsg-label">Customer</p><time>Dec 3, 2026, 9:14 AM</time></div>
+            <div class="tmsg-body"><p>Double charge on Dec 2, please refund one.</p></div>
+          </li>
+          <li class="tmsg internal">
+            <div class="tmsg-head"><p class="tmsg-label">Internal note · not visible to customer</p><time>Dec 3, 2026, 9:29 AM</time></div>
+            <div class="tmsg-body"><p>Stripe shows both Earth Pulse charges 48 seconds apart, a double click at checkout. Refunding the second one; her access isn't affected.</p></div>
+          </li>
+          <li class="tmsg reply">
+            <div class="tmsg-head"><p class="tmsg-label">Support reply</p><time>Dec 3, 2026, 9:32 AM</time></div>
+            <div class="tmsg-body"><p>Hi Maya, you were charged twice by mistake. I've refunded the second $97.00 payment, and it should be back on your card within 5–10 business days. Earth Pulse is still in your library.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <aside class="aside">
+      <section class="acard">
+        <div class="acard-head"><h2>Status</h2></div>
+        <div class="acard-body">
+          <div class="field">
+            <span class="field-label">Status</span>
+            <span class="select">resolved<svg class="i"><use href="#chevron-down" /></svg></span>
+          </div>
+          <div class="field">
+            <span class="field-label">Priority</span>
+            <span class="select">high<svg class="i"><use href="#chevron-down" /></svg></span>
+          </div>
+          <span class="btn-dark">Update</span>
+        </div>
+      </section>
+
+      <section class="acard">
+        <div class="acard-head"><h2>Details</h2></div>
+        <div class="acard-body">
+          <dl class="details">
+            <div><dt>Category</dt><dd>billing</dd></div>
+            <div><dt>Source</dt><dd>chat escalation</dd></div>
+            <div><dt>Priority</dt><dd><span class="pri high">high</span></dd></div>
+            <div><dt>First response</dt><dd>Dec 3, 2026, 9:32 AM</dd></div>
+          </dl>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

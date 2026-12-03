@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Support chat (mockup)</title>
+<link rel="stylesheet" href="mockups.css" />
+</head>
+<body>
+<!-- → /public/projects/subtle-energy/support-chat.webp
+     Left: a member's chat answering from their own account (knowledge-base
+     answer plus the library card). Right: the same chat as the team sees it,
+     with the admin tools (customer lookup card). Sample data. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+
+<div class="shot scene">
+
+  <!-- Member -->
+  <div class="panel" style="left: 32px; top: 32px;">
+    <div class="panel-head">
+      <div class="brand">
+        <span class="brand-icon"><svg class="i"><use href="#sparkles" /></svg></span>
+        <div>
+          <p class="title">Support</p>
+          <p class="subtitle">AI assistant · replies instantly</p>
+        </div>
+      </div>
+      <span class="close"><svg class="i"><use href="#x" /></svg></span>
+    </div>
+
+    <div class="messages">
+      <div class="msg">
+        <div class="row user">
+          <span class="avatar user"><svg class="i"><use href="#user" /></svg></span>
+          <div class="bubble user">My download isn't working</div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <div class="row">
+          <span class="avatar ai"><svg class="i"><use href="#sparkles" /></svg></span>
+          <div class="bubble ai">
+            <p>On a computer, <strong class="nowrap">right-click</strong> the download button and pick <strong class="nowrap">Save Link As</strong>. On a phone, press and hold it.</p>
+            <p>Here's what's on your account:</p>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="item">
+              <div class="min0"><p class="item-name">Earth Pulse</p><p class="xs muted">Audio</p></div>
+              <span class="btn">Open</span>
+            </div>
+            <div class="item">
+              <div class="min0"><p class="item-name">Golden Proportion</p><p class="xs muted">Audio</p></div>
+              <span class="btn">Open</span>
+            </div>
+            <div class="item">
+              <div class="min0"><p class="item-name">528 Hz</p><p class="xs muted">Audio</p></div>
+              <span class="btn">Open</span>
+            </div>
+            <span class="btn block">View full library</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="escalate"><span><svg class="i"><use href="#life-buoy" /></svg>Submit a support ticket</span></div>
+    <div class="composer">
+      <div class="input">Ask a question…</div>
+      <span class="send"><svg class="i"><use href="#send" /></svg></span>
+    </div>
+  </div>
+
+  <!-- Team (admin tools) -->
+  <div class="panel" style="left: 440px; top: 72px;">
+    <div class="panel-head">
+      <div class="brand">
+        <span class="brand-icon"><svg class="i"><use href="#sparkles" /></svg></span>
+        <div>
+          <p class="title">Admin assistant</p>
+          <p class="subtitle">Sales, customers, and errors</p>
+        </div>
+      </div>
+      <span class="close"><svg class="i"><use href="#x" /></svg></span>
+    </div>
+
+    <div class="messages">
+      <div class="msg">
+        <div class="row user">
+          <span class="avatar user"><svg class="i"><use href="#user" /></svg></span>
+          <div class="bubble user">Look up maya.r@example.com</div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <div class="row">
+          <span class="avatar ai"><svg class="i"><use href="#sparkles" /></svg></span>
+          <div class="bubble ai">
+            <p>Maya has been a customer since March 2025. Her last two orders are both Earth Pulse, a minute apart on Dec 2.</p>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div>
+              <p class="medium">maya.r@example.com</p>
+              <p class="xs muted">Customer since Mar 4, 2025</p>
+            </div>
+            <p class="xs muted">Owns: Earth Pulse, Golden Proportion, 528 Hz, Digital C60 Subscription</p>
+            <div class="rule-top">
+              <div class="split">
+                <span class="xs muted">Dec 2, 2026</span>
+                <span class="inline"><span class="xs">$97.00</span><span class="badge paid">paid</span><span class="link">Open</span></span>
+              </div>
+              <div class="split">
+                <span class="xs muted">Dec 2, 2026</span>
+                <span class="inline"><span class="xs">$97.00</span><span class="badge paid">paid</span><span class="link">Open</span></span>
+              </div>
+              <div class="split">
+                <span class="xs muted">Mar 4, 2025</span>
+                <span class="inline"><span class="xs">$77.00</span><span class="badge paid">paid</span><span class="link">Open</span></span>
+              </div>
+            </div>
+            <span class="btn block">Open customer profile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="input">Ask a question…</div>
+      <span class="send"><svg class="i"><use href="#send" /></svg></span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
