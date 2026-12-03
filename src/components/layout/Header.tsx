@@ -420,7 +420,8 @@ export default function Header() {
                 Work
               </Link>
 
-              {/* Ventures */}
+              {/* Ventures and Labs hidden from the nav for now (Tie, Dec 3 2026).
+              // Ventures
               <div
                 className={styles.navItem}
                 ref={venturesRef}
@@ -487,6 +488,7 @@ export default function Header() {
               <Link href="/labs" className={styles.link}>
                 Labs
               </Link>
+              */}
 
               {/* About */}
               <div
@@ -652,6 +654,7 @@ export default function Header() {
             Work
           </Link>
 
+          {/* Ventures and Labs hidden from the nav for now (Tie, Dec 3 2026).
           <div className={styles.mobileSection}>
             <button
               className={styles.mobileSectionToggle}
@@ -707,6 +710,7 @@ export default function Header() {
           >
             Labs
           </Link>
+          */}
 
           <div className={styles.mobileSection}>
             <button
