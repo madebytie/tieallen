@@ -98,7 +98,7 @@ Cross-cutting items from [hire-and-casetudy-upgrades.md](../Hire/hire-and-casetu
 - [ ] Scope Architect demo video URL → `hire-portfolio.ts`
 - [ ] Capsole screenshot → `hire-portfolio.ts` `image` field
 - [ ] Replace testimonial placeholders in `HIRE_TESTIMONIALS`
-- [ ] Consider Social Success Path in `HIRE_CLIENT_WORK` once case study ships
+- [x] Consider Social Success Path in `HIRE_CLIENT_WORK` once case study ships (added)
 
 ---
 
@@ -168,7 +168,7 @@ All product case studies should follow this structure (adapt per product). Full 
 ## Open inputs from Tie
 
 - [ ] Employment history with dates (blocking resume — see hire-and-casetudy-upgrades.md)
-- [ ] Social Success Path: live URL, product access, client approval for case study
+- [x] Social Success Path: live URL, product access, client approval for case study (shipped Dec 3, 2026)
 - [ ] Capsole beta status: public launch vs private beta wording
 - [ ] Vizon OS: which client teams are in beta (for careful wording)
 - [ ] Demo video assets for Scope Architect / LoreTorch

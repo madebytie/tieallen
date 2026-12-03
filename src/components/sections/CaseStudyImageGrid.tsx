@@ -1,3 +1,4 @@
+import Video from "@/components/ui/Video";
 import styles from "./case-study-image-grid.module.css";
 
 interface GridImage {
@@ -106,7 +107,7 @@ export default function CaseStudyImageGrid({
                   />
                 </div>
               ) : img.display === "video" ? (
-                <video
+                <Video
                   src={img.src}
                   className={styles.gridImage}
                   autoPlay

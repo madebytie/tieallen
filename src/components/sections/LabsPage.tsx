@@ -1,5 +1,6 @@
 "use client";
 
+import Video from "@/components/ui/Video";
 import Link from "next/link";
 import styles from "./labs.module.css";
 import { StructuralWrap, SectionDivider, DiagonalHatch, GitHubIcon, BeakerIcon } from "./LabProject";
@@ -203,7 +204,7 @@ function LabCard({ project, isLast }: { project: LabsProject; isLast?: boolean }
                 <div className={styles.cardImageFrame}>
                   <Link href={project.href} className={styles.cardImageWrap} tabIndex={-1} aria-hidden="true">
                     {project.image.endsWith('.mov') || project.image.endsWith('.mp4') ? (
-                      <video 
+                      <Video 
                         src={project.image} 
                         className={styles.cardImage} 
                         autoPlay 

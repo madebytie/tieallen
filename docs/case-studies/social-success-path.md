@@ -2,8 +2,8 @@
 
 **Client:** PorchLyte  
 **Product:** Social Success Path — AI-driven course for real estate agents  
-**Case study:** ❌ Does not exist  
-**Live URL:** TBD — confirm with Tie  
+**Case study:** ✅ Complete (Dec 3, 2026) — `/work/porchlyte-success-path`  
+**Live URL:** successpath.porchlyte.com (embedded in the PorchLyte member site)  
 **Status:** Client product — not a founder venture
 
 ---
@@ -155,24 +155,24 @@ Save to: `public/projects/social-success-path/`
 ## Implementation checklist
 
 ### Discovery (Phase 0)
-- [ ] Tie provides URL, scope, timeline, approval
-- [ ] Audit live product
-- [ ] Update this doc with confirmed facts (replace hypothesis sections)
+- [x] Tie provides URL, scope, timeline, approval (approved to name PorchLyte)
+- [x] Audit live product
+- [x] Update this doc with confirmed facts (the shipped page is the source of truth; sections below are pre-build hypotheses)
 
 ### Assets
-- [ ] Create `public/projects/social-success-path/`
-- [ ] Capture screenshots per audit table
-- [ ] Optional: demo video of AI coaching flow
+- [x] Create `public/projects/porchlyte-success-path/`
+- [x] Capture screenshots (local app, fictional member, mocked API calls)
+- [x] Demo video — hero (0:10–0:40 loop) and full-length section after the stats, streamed from Mux
 
 ### Build
-- [ ] Create `src/app/(site)/work/social-success-path/page.tsx`
-- [ ] Add metadata (title, description)
-- [ ] Compose case study sections per narrative above
+- [x] Create `src/app/(site)/work/porchlyte-success-path/page.tsx`
+- [x] Add metadata (title, description)
+- [x] Compose case study sections
 
 ### Discovery surfaces
-- [ ] Add to `ProjectsGrid.tsx` — tag as client AI product, not founder
-- [ ] Consider `HIRE_CLIENT_WORK` entry (lead the client row — recent AI work)
-- [ ] Update `ClientRoster.tsx` detail from "Membership Platform" to include Social Success Path
+- [x] Add to `ProjectsGrid.tsx` — tag as client AI product, not founder
+- [x] `HIRE_CLIENT_WORK` entry (lead the client row — recent AI work)
+- [x] Update `ClientRoster.tsx` detail (now "AI course platform")
 - [ ] Do NOT add to `HIRE_PRODUCTS` (founder products only) or `ventures/page.tsx`
 
 ### Hire funnel

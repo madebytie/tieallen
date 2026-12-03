@@ -1,0 +1,136 @@
+.section {
+  padding: 2.5rem 1.25rem 3.5rem;
+  background-color: var(--bg-primary);
+}
+
+.frame {
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: 3.25rem 3.5rem 3rem;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 107, 107, 0.16) 0%, rgba(255, 107, 107, 0) 55%),
+    var(--brand-dark-blue);
+  color: #ffffff;
+}
+
+.title {
+  margin: 0 0 2.25rem;
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 2rem 2.25rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stat:not(:nth-child(3n + 1)) {
+  padding-left: 2rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* dt comes first in the DOM for screen readers; show the number on top */
+.label {
+  order: 2;
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  color: #ffffff;
+}
+
+.value {
+  order: 1;
+  margin: 0;
+  font-family: var(--font-logo);
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat:first-child .value {
+  color: var(--brand-orange);
+}
+
+.detail {
+  order: 3;
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 30ch;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 3rem;
+  margin-top: 2.5rem;
+}
+
+.notes p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:not(:nth-child(3n + 1)) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .stat:nth-child(2n) {
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 2.25rem 1.5rem 2rem;
+    border-radius: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat:nth-child(2n) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .stat {
+    padding: 1.5rem 0 1.6rem;
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import Video from "@/components/ui/Video";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -219,7 +220,7 @@ function DemoVideo({ src, poster, title }: { src: string; poster: string; title:
     );
   }
 
-  return <video src={src} poster={poster} className={styles.videoFrame} controls autoPlay playsInline />;
+  return <Video src={src} poster={poster} className={styles.videoFrame} controls autoPlay playsInline />;
 }
 
 function FeaturedProduct({ product }: { product: HireProduct }) {
@@ -334,7 +335,7 @@ function ClientCard({ project }: { project: (typeof HIRE_CLIENT_WORK)[0] }) {
     <>
       <div className={styles.clientImageWrap}>
         {project.video ? (
-          <video
+          <Video
             src={project.video}
             poster={project.image}
             className={styles.clientImage}
@@ -342,9 +343,7 @@ function ClientCard({ project }: { project: (typeof HIRE_CLIENT_WORK)[0] }) {
             muted
             loop
             playsInline
-            ref={(el) => {
-              if (el && project.videoSpeed) el.playbackRate = project.videoSpeed;
-            }}
+            playbackRate={project.videoSpeed}
           />
         ) : (
           <div

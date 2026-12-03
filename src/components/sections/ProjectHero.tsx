@@ -1,5 +1,6 @@
 "use client";
 
+import Video from "@/components/ui/Video";
 import { useEffect, useRef } from "react";
 import styles from "./project-hero.module.css";
 
@@ -9,6 +10,10 @@ interface ProjectHeroProps {
   image: string;
   video?: string;
   imagePosition?: string;
+  /** Hero video playback speed. */
+  videoSpeed?: number;
+  /** Loop only this range of the hero video, in seconds: [start, end]. */
+  videoLoop?: [number, number];
 }
 
 export default function ProjectHero({
@@ -17,44 +22,62 @@ export default function ProjectHero({
   image,
   video,
   imagePosition,
+  videoSpeed = 0.33,
+  videoLoop,
 }: ProjectHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const [loopStart, loopEnd] = videoLoop ?? [0, undefined];
 
   useEffect(() => {
     const video = videoRef.current;
     const section = sectionRef.current;
     if (!video || !section) return;
 
-    video.playbackRate = 0.33;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          video.currentTime = 0;
-          video.play();
+          video.currentTime = loopStart;
+          video.play().catch(() => {});
         } else {
           video.pause();
         }
       },
       { threshold: 0.2 }
     );
-
     observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
+
+    // Range loop: jump back to the start when playback passes the end (or the file ends).
+    const wrap = () => {
+      if (loopEnd === undefined) return;
+      if (video.ended || video.currentTime >= loopEnd) {
+        video.currentTime = loopStart;
+        video.play().catch(() => {});
+      }
+    };
+    video.addEventListener("timeupdate", wrap);
+    video.addEventListener("ended", wrap);
+
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("timeupdate", wrap);
+      video.removeEventListener("ended", wrap);
+    };
+  }, [loopStart, loopEnd]);
 
   return (
     <section ref={sectionRef} className={styles.projectHero}>
       <div className={styles.projectHeroFrame}>
         <div className={styles.projectHeroCard}>
           {video ? (
-            <video
+            <Video
               ref={videoRef}
               src={video}
               poster={image}
               muted
               playsInline
+              playbackRate={videoSpeed}
+              startTime={videoLoop ? loopStart : undefined}
               className={styles.projectHeroImage}
             />
           ) : (

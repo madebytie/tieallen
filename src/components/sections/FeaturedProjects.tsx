@@ -1,5 +1,6 @@
 "use client";
 
+import Video from "@/components/ui/Video";
 import { useRef, useState } from "react";
 import styles from "./projects.module.css";
 
@@ -21,7 +22,7 @@ const featuredProjects: Project[] = [
     client: "Subtle Energy Sciences",
     year: "2026",
     tags: ["Platform Migration", "Full-Stack Development", "AI Features"],
-    image: "/projects/subtle-energy/home-hero.webp",
+    image: "/projects/subtle-energy/quiz.webp",
     href: "/work/subtle-energy",
   },
   {
@@ -165,7 +166,7 @@ function ProjectCard({ project }: { project: Project }) {
       >
         <div className={styles.projectImageClip}>
           {project.video ? (
-            <video
+            <Video
               src={project.video}
               poster={project.image}
               className={styles.projectImage}
@@ -174,10 +175,7 @@ function ProjectCard({ project }: { project: Project }) {
               loop
               playsInline
               style={{ objectFit: "cover", width: "100%", height: "100%" }}
-              ref={(el) => {
-                if (el && project.videoSpeed)
-                  el.playbackRate = project.videoSpeed;
-              }}
+              playbackRate={project.videoSpeed}
             />
           ) : (
             <div

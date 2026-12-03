@@ -1,0 +1,489 @@
+/* Designed résumé (resume-technical-designed.html): two Letter sheets with a
+   tinted sidebar. Built for people, not ATS parsers; the plain variants
+   (resume.html, resume-leadership.html, resume-technical.html) cover parsers.
+
+   Each .sheet is a fixed 8.5 × 11 in page, so content has to fit its sheet.
+   After editing, rebuild and check the proof PNG for clipped text:
+     node docs/Hire/generate-resume-pdf.mjs designed */
+
+@font-face { font-family: 'Figtree'; font-weight: 500; src: url('fonts/Figtree-500.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 600; src: url('fonts/Figtree-600.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 700; src: url('fonts/Figtree-700.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 800; src: url('fonts/Figtree-800.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 400; src: url('fonts/Outfit-400.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 500; src: url('fonts/Outfit-500.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 600; src: url('fonts/Outfit-600.woff2') format('woff2'); }
+
+:root {
+  --ink: #06071e;
+  --text: #3a3d4c;
+  --muted: #7d808d;
+  --soft: #a7a9b4;
+  --rule: #e4e5eb;
+  --tint: #f4f5f8;
+  --tint-rule: #dfe1e8;
+  --coral: #ff6b6b;
+  --sidebar: 2.45in;
+}
+
+@page { size: Letter; margin: 0; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.52;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  /* Kerned text splits into separate runs in Chrome's PDF ("T echnical" when
+     copied). Body text stays unkerned; large display text, where kerning shows,
+     opts back in below. */
+  font-kerning: none;
+}
+
+.name, .mark, .lead, .org, .stat-num, .product-name { font-kerning: normal; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ---- Sheets ---- */
+.sheet {
+  position: relative;
+  width: 8.5in;
+  height: 11in;
+  display: grid;
+  grid-template-columns: var(--sidebar) 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  background: #fff;
+  break-after: page;
+}
+
+.sheet:last-child { break-after: auto; }
+
+@media screen {
+  body { background: #e6e7eb; padding: 0.35in 0; }
+  .sheet {
+    margin: 0 auto 0.35in;
+    box-shadow: 0 1px 2px rgba(6, 7, 30, 0.06), 0 14px 44px rgba(6, 7, 30, 0.1);
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  padding: 0.58in 0.3in 0.5in 0.55in;
+  background: var(--tint);
+}
+
+.main { padding: 0.58in 0.58in 0.5in 0.44in; }
+
+/* ---- Labels ---- */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+  margin-bottom: 10pt;
+  font-family: 'Figtree', sans-serif;
+  font-size: 6.8pt;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label::after {
+  content: "";
+  flex: 1;
+  border-top: 0.75pt solid var(--rule);
+}
+
+.side .label::after { border-color: var(--tint-rule); }
+
+/* ---- Sidebar ---- */
+.name {
+  font-family: 'Figtree', sans-serif;
+  font-size: 38pt;
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.name .dot,
+.mark .dot { color: var(--coral); }
+
+.headline {
+  margin-top: 15pt;
+  font-size: 9.4pt;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.headline span { display: block; }
+
+.side-block { margin-top: 28pt; }
+
+.contact {
+  font-size: 8.5pt;
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.contact a { display: block; }
+
+.contact .loc { margin-top: 6pt; }
+
+.contact .muted {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.stats { display: grid; gap: 12pt; }
+
+.stat-num {
+  display: block;
+  font-family: 'Figtree', sans-serif;
+  font-size: 22pt;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.stat-num .plus { color: var(--coral); }
+
+.stat-label {
+  display: block;
+  margin-top: 4pt;
+  font-size: 8pt;
+  line-height: 1.35;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.list {
+  list-style: none;
+  font-size: 8.6pt;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.list li + li { margin-top: 5pt; }
+
+.mark {
+  font-family: 'Figtree', sans-serif;
+  font-size: 19pt;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.mark-sub {
+  margin-top: 6pt;
+  font-size: 8.2pt;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.tools { display: grid; gap: 9pt; }
+
+.tools dt {
+  font-size: 8pt;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.tools dd {
+  margin-top: 1pt;
+  font-size: 8.3pt;
+  line-height: 1.45;
+}
+
+.side-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  font-family: 'Figtree', sans-serif;
+  font-size: 6.6pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* ---- Main column ---- */
+.lead {
+  font-family: 'Figtree', sans-serif;
+  font-size: 15pt;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.summary {
+  margin-top: 10pt;
+  font-size: 9.4pt;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.section { margin-top: 24pt; }
+
+.section:first-child { margin-top: 0; }
+
+.entry + .entry { margin-top: 17pt; }
+
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12pt;
+}
+
+.org {
+  font-family: 'Figtree', sans-serif;
+  font-size: 11.8pt;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.org .aside {
+  margin-left: 4pt;
+  font-family: 'Outfit', sans-serif;
+  font-size: 8.6pt;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.dates {
+  font-size: 8.2pt;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6pt;
+  margin-top: 1pt;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.where {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.tag {
+  padding: 0.4pt 5pt 0.2pt;
+  border: 0.75pt solid var(--tint-rule);
+  border-radius: 20pt;
+  font-family: 'Figtree', sans-serif;
+  font-size: 6.2pt;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.desc {
+  margin-top: 4pt;
+  text-wrap: pretty;
+}
+
+.bullets {
+  list-style: none;
+  margin-top: 6pt;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 12pt;
+  text-wrap: pretty;
+}
+
+.bullets li + li { margin-top: 3pt; }
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.74em;
+  left: 0;
+  width: 5.5pt;
+  height: 1.2pt;
+  border-radius: 1pt;
+  background: var(--coral);
+}
+
+.stack {
+  margin-top: 7pt;
+  font-size: 8pt;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.kicker {
+  margin-right: 5pt;
+  font-family: 'Figtree', sans-serif;
+  font-size: 6.4pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Featured product inside an entry */
+.product {
+  margin-top: 10pt;
+  padding: 9pt 12pt 10pt;
+  border-radius: 6pt;
+  background: var(--tint);
+}
+
+.product-head {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+}
+
+.product-name {
+  font-family: 'Figtree', sans-serif;
+  font-size: 10.4pt;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4pt;
+  font-family: 'Figtree', sans-serif;
+  font-size: 6.4pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.status::before {
+  content: "";
+  width: 5pt;
+  height: 5pt;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.product-note {
+  font-size: 8pt;
+  color: var(--muted);
+}
+
+.product-desc {
+  margin-top: 4pt;
+  text-wrap: pretty;
+}
+
+.product .stack { margin-top: 6pt; }
+
+.also {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  align-items: baseline;
+  gap: 18pt;
+  margin-top: 11pt;
+}
+
+.also .kicker { margin-right: 0; }
+
+.also b {
+  display: block;
+  font-family: 'Figtree', sans-serif;
+  font-size: 9pt;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.also div span {
+  display: block;
+  margin-top: 1pt;
+  font-size: 8.2pt;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Two roles at one company, joined by a thin timeline */
+.track {
+  margin-top: 6pt;
+  padding-left: 14pt;
+}
+
+.step { position: relative; }
+
+.step + .step { margin-top: 8pt; }
+
+.step::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: -13.5pt;
+  width: 4.5pt;
+  height: 4.5pt;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(0.5em + 7pt);
+  bottom: calc(-6pt - 0.5em);
+  left: -11.625pt;
+  border-left: 0.75pt solid var(--tint-rule);
+}
+
+.step-title {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.step p { margin-top: 2pt; text-wrap: pretty; }
+
+.clients {
+  display: grid;
+  grid-template-columns: 1.15in 1fr;
+  gap: 8pt 12pt;
+}
+
+.clients dt {
+  font-family: 'Figtree', sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.clients dd { text-wrap: pretty; }
+
+.nowrap { white-space: nowrap; }

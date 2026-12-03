@@ -1,5 +1,6 @@
 "use client";
 
+import Video from "@/components/ui/Video";
 import { useEffect, useRef } from "react";
 import styles from "./case-study-in-view-video.module.css";
 
@@ -19,8 +20,6 @@ export default function CaseStudyInViewVideo({
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
-    video.playbackRate = 0.33;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -46,13 +45,14 @@ export default function CaseStudyInViewVideo({
     >
       <div className={styles.frame}>
         <div className={styles.wrapper}>
-          <video
+          <Video
             ref={videoRef}
             src={src}
             className={styles.video}
             muted
             loop
             playsInline
+            playbackRate={0.33}
           />
         </div>
       </div>

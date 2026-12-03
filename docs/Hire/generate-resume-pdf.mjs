@@ -1,7 +1,8 @@
-// Renders all three resume variants to PDFs (plus PNG proofs for visual review).
+// Renders the resume variants to PDFs (plus PNG proofs for visual review).
 // Re-run after editing resume.html, resume-leadership.html, resume-technical.html,
-// or resume.css:
-//   node docs/Hire/generate-resume-pdf.mjs
+// or resume.css (and resume-technical-designed.html / resume-designed.css):
+//   node docs/Hire/generate-resume-pdf.mjs            # every variant
+//   node docs/Hire/generate-resume-pdf.mjs designed   # only variants whose html matches
 import { chromium } from "playwright";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -28,13 +29,24 @@ const jobs = [
     pdf: path.join(root, "public/tie-love-resume-technical.pdf"),
     png: path.join(here, "resume-technical-proof.png"),
   },
+  {
+    // Designed version of the technical variant: same copy, laid out for people
+    // rather than ATS parsers (two fixed sheets with a tinted sidebar).
+    html: "resume-technical-designed.html",
+    pdf: path.join(root, "public/tie-love-resume-technical-designed.pdf"),
+    png: path.join(here, "resume-technical-designed-proof.png"),
+  },
 ];
+
+const only = process.argv[2];
+const selected = only ? jobs.filter((job) => job.html.includes(only)) : jobs;
+if (selected.length === 0) throw new Error(`No resume variant matches "${only}"`);
 
 const browser = await chromium.launch({
   executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 });
 
-for (const job of jobs) {
+for (const job of selected) {
   const page = await browser.newPage({ viewport: { width: 816, height: 1056 } });
   await page.goto(`file://${path.join(here, job.html)}`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);

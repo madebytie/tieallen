@@ -624,3 +624,57 @@ pipeline, sequencing). Cross-refs `docs/case-studies/` status matrix.
   - Still open: Web Design is missing from the home services list; the AboutBio
     section on home renders nothing (no bio passed in).
 
+- **Dec 3, 2026: `/work/subtle-energy` rebuilt around six deliverables** (for the
+  Neothink application). Chapters: 01 Migration (stats card: 33,154 orders · 9,805
+  customers · 29,589 access records · 260+ pages · 664 files · 35 admin screens),
+  02 Member experience (course, community, AI intentions), 03 Admin & automation
+  (orders/customers, Zoom → Claude coaching pipeline flow), 04 Mobile apps (Expo
+  iOS + Android shell; "in testing ahead of store release"), 05 Lead generation
+  (native quiz, result-segmented funnel diagram, masterclasses, CRM cleanup),
+  06 Support (AI chat + tickets). The storefront isn't shown (its design is the
+  old WP one, not Tie's). The quiz is the temporary hero and card image.
+  - New components: CaseStudyChapter, CaseStudyFeature, CaseStudyGallery,
+    CaseStudyStatsCard, CaseStudyFlow, CaseStudyFunnel, CaseStudyMedia. Media
+    slots look for `public/projects/subtle-energy/<name>.{mp4,webm,webp,png,jpg}`;
+    a missing file shows a placeholder in dev and is hidden in production.
+  - Facts checked against the SES repo: Josh's commits are May 2–Jun 14 (the
+    foundation); Tie's run Jun 26 onward. The funnel is 10 emails over 18 days
+    (1–3 per result, 4–10 shared), per `SES Course/Post-Quiz Email Sequence v3 —
+    FINAL.md`. No desktop app found in the repo.
+  - To confirm with Tie: the desktop app; whether the Vizon segmented sequence is
+    live (code still bridges to the Mailchimp journey); "260+ pages" includes the
+    May-era public pages (Josh).
+- **Dec 3, 2026: `/work/porchlyte-success-path` upgraded to show the backend.**
+  Chapters: stats card ("Under the hood"), 01 Product,
+  02 Architecture (a three-lane diagram: WordPress → app → OpenAI/Postgres,
+  plus design decisions), 03 Task fulfillment (a
+  23-message sequence diagram, browser → server → OpenAI → Postgres, and a
+  render-plan JSON sample), 04 Identity and data (SSO flow plus the 5 tables),
+  05 Profile and history (new agent-profile.webp and saved-results.webp, captured
+  locally with the fictional member Maya Collins, every API call mocked, secrets
+  overridden; the PorchLyte repo is untouched).
+  - New components: CaseStudyArchitecture, CaseStudySequence, CaseStudyCode;
+    CaseStudyFeature now takes `aside`.
+  - Polished the same day per Tie: the page is purely about the Success Path app.
+    Removed the "More for PorchLyte" section (Claude plugins, members site), the
+    list of 13 tool names, and the "not streamed" or "best-effort" caveats. Stats
+    now: 17 step specs · 10 API routes · 5 tables · 5 artifact types · 0 passwords
+    stored · 30 daily rewrites per member. The old "tasks load without waiting on
+    a model" line was corrected to the roadmap only.
+  - **Marked complete (Dec 3, 2026).** Added the product video, streamed from Mux:
+    the hero loops 0:10–0:40 at normal speed, and a full-length video section
+    after the stats card waits until it's in view, then plays from the start.
+    Final copy pass: removed a "short session" line that contradicted the 7-day
+    cookie, fixed the claim that the envelope "signs" caption rewrites, cut two
+    passages that repeated the data model, and noted that the Agent Profile
+    prefills PorchLyte's other AI tools (checked against `porchlyte-profile.js`).
+    Still open: PorchLyte testimonial, résumé bullet.
+- **Dec 3, 2026: designed version of the technical résumé** (Tie: "clean, crisp and
+  designed", parsers don't matter for this one). `resume-technical-designed.html` +
+  `resume-designed.css` → `public/tie-love-resume-technical-designed.pdf`. Same copy
+  as `resume-technical.html`, laid out as two fixed Letter sheets: a tinted sidebar
+  (name, contact, numbers, strengths; tools and target roles on page 2) and a main
+  column (lead line, summary, experience, clients). Added Figtree 700/800 static
+  fonts. Kerning is on only for large display text, so copied body text stays whole.
+  Build just this one with `node docs/Hire/generate-resume-pdf.mjs designed`. Copy
+  edits to the technical résumé now need making in both HTML files.

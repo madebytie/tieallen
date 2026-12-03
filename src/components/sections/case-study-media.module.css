@@ -1,0 +1,147 @@
+.figure {
+  margin: 0;
+  width: 100%;
+}
+
+/* ---- Frames ---- */
+.plain,
+.browser {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #f4f4f5;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 60px -32px rgba(6, 7, 30, 0.28);
+}
+
+.browserBar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  background: #f4f4f5;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.browserBar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d9d9de;
+}
+
+.phone {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 2.6rem;
+  background: #0d0d12;
+  box-shadow: 0 30px 70px -30px rgba(6, 7, 30, 0.45);
+}
+
+.phone .screen {
+  border-radius: 2rem;
+  overflow: hidden;
+  background: #111;
+}
+
+.screen {
+  position: relative;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.caption {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ---- Dev placeholder ---- */
+.placeholder {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(6, 7, 30, 0.03) 0 12px,
+      rgba(6, 7, 30, 0.06) 12px 24px
+    );
+  border: 2px dashed rgba(6, 7, 30, 0.18);
+  border-radius: inherit;
+}
+
+.placeholderLabel {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+}
+
+.placeholderPath {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.placeholderHint {
+  max-width: 34ch;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* ---- Fill: cover the grid cell instead of keeping the natural height (bento tiles) ---- */
+.fill {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.fill > .plain,
+.fill > .browser {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fill .screen {
+  flex: 1;
+  min-height: 0;
+}
+
+.fill .media,
+.fill .placeholder {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .fill .screen {
+    flex: none;
+  }
+
+  .fill .media,
+  .fill .placeholder {
+    position: static;
+    height: auto;
+  }
+}

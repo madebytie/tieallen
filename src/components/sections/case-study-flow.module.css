@@ -1,0 +1,114 @@
+.section {
+  padding: 1rem 1.25rem 3.5rem;
+  background-color: var(--bg-primary);
+}
+
+.frame {
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+.figure {
+  margin: 0;
+  padding: 2.5rem;
+  border-radius: 2rem;
+  background: #f4f4f5;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 6), minmax(0, 1fr));
+  gap: 1rem;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.4rem 1.25rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Arrow into the next step */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.05rem;
+  right: -0.72rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-top: 2px solid var(--brand-orange);
+  border-right: 2px solid var(--brand-orange);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.number {
+  font-family: var(--font-logo);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--brand-orange);
+  letter-spacing: 0.04em;
+}
+
+.title {
+  font-family: var(--font-logo);
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.detail {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.caption {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .step:nth-child(3n)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .figure {
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .step:not(:last-child)::after,
+  .step:nth-child(3n):not(:last-child)::after {
+    display: block;
+    top: auto;
+    bottom: -0.62rem;
+    right: auto;
+    left: 1.6rem;
+    transform: rotate(135deg);
+  }
+}

@@ -60,8 +60,9 @@ block liveness.
 
 ## Open questions for Tie
 
-- [ ] "RE Success Path" = PorchLyte's "Social Success Path" in
-      docs/case-studies/? Final public name? Live URL?
+- [x] "RE Success Path" = PorchLyte's "Social Success Path" in
+      docs/case-studies/? Final public name? Live URL? → Yes: "Social Media
+      Success Path", successpath.porchlyte.com; shipped as `/work/porchlyte-success-path`.
 - [ ] Return To Radiance: client, what was built, live URL, assets?
 - [ ] Client permission to show product UI for the two client products?
 - [ ] Capsole live URL is capsole.io (per docs) — confirm it's presentable for

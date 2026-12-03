@@ -1,5 +1,6 @@
 "use client";
 
+import Video from "@/components/ui/Video";
 import { ReactNode, useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import styles from "./lab-project.module.css";
@@ -667,7 +668,7 @@ export function VideoSection({
         <div className={`${styles.heroRowContent} ${styles.videoRowContent}`}>
           <div className={styles.videoContainer}>
             {src ? (
-              <video
+              <Video
                 src={src}
                 autoPlay
                 muted

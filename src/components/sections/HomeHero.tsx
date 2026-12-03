@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Button from "@/components/ui/Button";
+import Video from "@/components/ui/Video";
 import styles from "./home-hero.module.css";
 
 export default function HomeHero() {
@@ -10,8 +11,6 @@ export default function HomeHero() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    video.playbackRate = 0.5;
-    video.currentTime = 6;
     const handleLoop = () => {
       video.currentTime = 0;
       video.play();
@@ -24,15 +23,16 @@ export default function HomeHero() {
     <section className={styles.homeHero}>
       <div className={styles.homeHeroFrame}>
         <div className={styles.homeHeroCard}>
-          <video
+          <Video
             ref={videoRef}
+            src="/assets/home-intro.mp4"
             className={styles.heroVideo}
             autoPlay
             muted
             playsInline
-          >
-            <source src="/assets/home-intro.mp4" type="video/mp4" />
-          </video>
+            playbackRate={0.5}
+            startTime={6}
+          />
 
           <div className={styles.homeHeroAccent} aria-hidden="true">
             <div className={`${styles.accentCorner} ${styles.accentTopRight}`} aria-hidden="true" />

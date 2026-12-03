@@ -322,9 +322,9 @@ export const HIRE_CLIENT_WORK: HireClientProject[] = [
     title: "WordPress store to a custom commerce, course, and AI platform",
     client: "Subtle Energy Sciences · 2026–present",
     outcome:
-      "I led the migration off WordPress and WooCommerce (33,000+ orders reconciled) and built what the business runs on now: courses, community, Stripe checkout, an AI support assistant with ticketing, and coaching tools.",
+      "I led the migration off WordPress and WooCommerce (33,000+ orders reconciled) and built what the business runs on now: courses and community, an admin with AI coaching automation, iOS and Android apps, a quiz funnel, and AI support with ticketing.",
     tags: ["Platform Migration", "Full-Stack", "AI Features"],
-    image: "/projects/subtle-energy/home-hero.webp",
+    image: "/projects/subtle-energy/quiz.webp",
     href: "/work/subtle-energy",
   },
   {

@@ -41,7 +41,7 @@ the six priority items:
 
 ### Client products (new pages — minimal screenshot-first template)
 
-- [ ] **RE Success Path** — no page, no assets. Docs reference a PorchLyte
+- [x] **RE Success Path** — ✅ shipped Dec 3, 2026 as `/work/porchlyte-success-path` (PorchLyte Social Media Success Path). Original note: Docs reference a PorchLyte
       product called "Social Success Path" (AI-driven course for real estate
       agents) — ❓ Tie: same product? confirm final name + live URL.
       Strategic value: the "client AI product" proof — answers "have you
